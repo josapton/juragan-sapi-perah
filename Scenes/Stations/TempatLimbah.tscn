@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Stations/TempatLimbah.cs" id="1_station"]
+[ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_001"]
+radius = 0.5
+height = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_001"]
+top_radius = 0.55
+bottom_radius = 0.4
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Material_001"]
+albedo_color = Color(0.35, 0.35, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_002"]
+albedo_color = Color(1.0, 0.9, 0.2, 1)
+transparency = 1
+albedo_color = Color(1.0, 0.9, 0.2, 0.5)
+
+[node name="TempatLimbah" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_station")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_001")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_001")
+surface_material_override/0 = SubResource("Material_001")
+
+[node name="SelectedVisual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_001")
+surface_material_override/0 = SubResource("Material_002")
+script = ExtResource("2_visual")
+_station = NodePath("..")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DairyObjectSO" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/DairyObjects/DairyObjectSO.cs" id="1_script"]
+[ext_resource type="PackedScene" path="res://Scenes/DairyObjects/DairyObject_SusuMentah.tscn" id="2_prefab"]
+
+[resource]
+script = ExtResource("1_script")
+ObjectName = "Susu Mentah"
+Prefab = ExtResource("2_prefab")
+BasePrice = 5

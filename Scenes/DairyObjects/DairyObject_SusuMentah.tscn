@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/DairyObjects/DairyObject.cs" id="1_dairy"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_001"]
+top_radius = 0.15
+bottom_radius = 0.12
+height = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Material_001"]
+albedo_color = Color(0.95, 0.95, 0.9, 1)
+
+[node name="DairyObject_SusuMentah" type="Node3D"]
+script = ExtResource("1_dairy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+mesh = SubResource("CylinderMesh_001")
+surface_material_override/0 = SubResource("Material_001")

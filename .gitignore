@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# .NET build output
+[Bb]in/
+[Oo]bj/
+
+# Local IDE files
+.vs/
+*.user
+*.suo

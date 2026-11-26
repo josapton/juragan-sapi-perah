@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Stations/StasiunPemrosesan.cs" id="1_station"]
+[ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/StationProgressBar.tscn" id="3_progressbar"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_001"]
+size = Vector3(1.5, 1.0, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_001"]
+size = Vector3(1.5, 1.0, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="Material_001"]
+albedo_color = Color(0.7, 0.7, 0.75, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_002"]
+albedo_color = Color(1.0, 0.9, 0.2, 1)
+transparency = 1
+albedo_color = Color(1.0, 0.9, 0.2, 0.5)
+
+[node name="MesinPasteurisasi" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_station")
+_canBurn = true
+_burnTime = 8.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_001")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_001")
+surface_material_override/0 = SubResource("Material_001")
+
+[node name="DairyObjectHoldPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[node name="ProgressBar" parent="." instance=ExtResource("3_progressbar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="SelectedVisual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_001")
+surface_material_override/0 = SubResource("Material_002")
+script = ExtResource("2_visual")
+_station = NodePath("..")

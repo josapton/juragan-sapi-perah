@@ -1,0 +1,152 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://Scenes/Stations/MejaKerja.tscn" id="2_meja"]
+[ext_resource type="PackedScene" path="res://Scenes/Stations/KandangSapi.tscn" id="3_kandang"]
+[ext_resource type="PackedScene" path="res://Scenes/Stations/TempatLimbah.tscn" id="4_limbah"]
+[ext_resource type="PackedScene" path="res://Scenes/Stations/MesinPasteurisasi.tscn" id="5_pasteur"]
+[ext_resource type="PackedScene" path="res://Scenes/Stations/MesinFermentasi.tscn" id="6_ferment"]
+[ext_resource type="PackedScene" path="res://Scenes/Stations/KiosPenjualan.tscn" id="7_kios"]
+[ext_resource type="Script" path="res://Scripts/Managers/OrderManager.cs" id="8_ordermgr"]
+[ext_resource type="Script" path="res://Scripts/UI/GameHUD.cs" id="9_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_001"]
+sky_top_color = Color(0.4, 0.7, 1.0, 1)
+sky_horizon_color = Color(0.7, 0.85, 1.0, 1)
+ground_bottom_color = Color(0.2, 0.17, 0.13, 1)
+ground_horizon_color = Color(0.7, 0.85, 1.0, 1)
+
+[sub_resource type="Sky" id="Sky_001"]
+sky_material = SubResource("SkyMaterial_001")
+
+[sub_resource type="Environment" id="Environment_001"]
+background_mode = 2
+sky = SubResource("Sky_001")
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.8, 0.8, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(24, 0.2, 20)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(24, 0.2, 20)
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.35, 0.6, 0.25, 1)
+
+[node name="GameScene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_001")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 5, 10, 5)
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 14, 10)
+fov = 40.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("FloorShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("FloorMesh")
+surface_material_override/0 = SubResource("FloorMaterial")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="OrderManager" type="Node" parent="."]
+script = ExtResource("8_ordermgr")
+
+[node name="Stations" type="Node3D" parent="."]
+
+[node name="MejaKerja1" parent="Stations" instance=ExtResource("2_meja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -3)
+
+[node name="MejaKerja2" parent="Stations" instance=ExtResource("2_meja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+
+[node name="MejaKerja3" parent="Stations" instance=ExtResource("2_meja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3)
+
+[node name="KandangSapi1" parent="Stations" instance=ExtResource("3_kandang")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="KandangSapi2" parent="Stations" instance=ExtResource("3_kandang")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
+
+[node name="MesinPasteurisasi1" parent="Stations" instance=ExtResource("5_pasteur")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+
+[node name="MesinFermentasi1" parent="Stations" instance=ExtResource("6_ferment")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
+
+[node name="KiosPenjualan1" parent="Stations" instance=ExtResource("7_kios")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="TempatLimbah1" parent="Stations" instance=ExtResource("4_limbah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("9_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 15
+
+[node name="TopBar" type="HBoxContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MoneyLabel" type="Label" parent="HUD/MarginContainer/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "💰 $0"
+
+[node name="Spacer" type="Control" parent="HUD/MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerLabel" type="Label" parent="HUD/MarginContainer/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "⏱ 02:00"
+horizontal_alignment = 2
+
+[node name="OrdersPanel" type="PanelContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+anchor_top = 0.0
+offset_top = 60
+
+[node name="OrdersLabel" type="Label" parent="HUD/MarginContainer/OrdersPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "📋 Pesanan: (kosong)"
+
+[node name="StatusLabel" type="Label" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 36
+text = "Tekan E untuk mulai!"
+horizontal_alignment = 1
+vertical_alignment = 2
