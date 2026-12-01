@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_player"]
 [ext_resource type="Script" path="res://Scripts/Player/GameInput.cs" id="2_input"]
@@ -7,12 +7,33 @@
 radius = 0.35
 height = 1.8
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_001"]
-radius = 0.35
-height = 1.8
+[sub_resource type="CylinderMesh" id="BodyMesh"]
+top_radius = 0.28
+bottom_radius = 0.34
+height = 0.9
 
-[sub_resource type="StandardMaterial3D" id="Material_001"]
-albedo_color = Color(0.2, 0.55, 0.3, 1)
+[sub_resource type="StandardMaterial3D" id="OverallsMat"]
+albedo_color = Color(0.18, 0.38, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="HeadMesh"]
+radius = 0.26
+height = 0.52
+
+[sub_resource type="StandardMaterial3D" id="SkinMat"]
+albedo_color = Color(0.95, 0.78, 0.65, 1)
+
+[sub_resource type="CylinderMesh" id="HatBrimMesh"]
+top_radius = 0.45
+bottom_radius = 0.48
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="HatCrownMesh"]
+top_radius = 0.25
+bottom_radius = 0.28
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StrawMat"]
+albedo_color = Color(0.92, 0.78, 0.32, 1)
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
@@ -26,12 +47,27 @@ shape = SubResource("CapsuleShape3D_001")
 [node name="PlayerVisual" type="Node3D" parent="."]
 
 [node name="Body" type="MeshInstance3D" parent="PlayerVisual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_001")
-surface_material_override/0 = SubResource("Material_001")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BodyMesh")
+surface_material_override/0 = SubResource("OverallsMat")
+
+[node name="Head" type="MeshInstance3D" parent="PlayerVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("HeadMesh")
+surface_material_override/0 = SubResource("SkinMat")
+
+[node name="HatBrim" type="MeshInstance3D" parent="PlayerVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+mesh = SubResource("HatBrimMesh")
+surface_material_override/0 = SubResource("StrawMat")
+
+[node name="HatCrown" type="MeshInstance3D" parent="PlayerVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("HatCrownMesh")
+surface_material_override/0 = SubResource("StrawMat")
 
 [node name="DairyObjectHoldPoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.55)
 
 [node name="GameInput" type="Node" parent="."]
 script = ExtResource("2_input")

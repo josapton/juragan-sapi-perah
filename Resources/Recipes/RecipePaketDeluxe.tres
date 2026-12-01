@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RecipeSO" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/DairyObjects/RecipeSO.cs" id="1_script"]
+[ext_resource type="Resource" path="res://Resources/DairyObjects/SusuSegar.tres" id="2_susu"]
+[ext_resource type="Resource" path="res://Resources/DairyObjects/Yogurt.tres" id="3_yogurt"]
+[ext_resource type="Resource" path="res://Resources/DairyObjects/Keju.tres" id="4_keju"]
+
+[resource]
+script = ExtResource("1_script")
+RecipeName = "Paket Deluxe (Susu+Yogurt+Keju)"
+RequiredItems = Array[Object]([ExtResource("2_susu"), ExtResource("3_yogurt"), ExtResource("4_keju")])
+RewardMoney = 200

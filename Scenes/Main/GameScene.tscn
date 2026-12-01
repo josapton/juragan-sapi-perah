@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://Scenes/Stations/MejaKerja.tscn" id="2_meja"]
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="res://Scenes/Stations/KiosPenjualan.tscn" id="7_kios"]
 [ext_resource type="Script" path="res://Scripts/Managers/OrderManager.cs" id="8_ordermgr"]
 [ext_resource type="Script" path="res://Scripts/UI/GameHUD.cs" id="9_hud"]
+[ext_resource type="PackedScene" path="res://Scenes/Stations/StasiunPengemasan.tscn" id="10_kemas"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/ShopUI.tscn" id="11_shop"]
+[ext_resource type="Script" path="res://Scripts/Managers/GameManager.cs" id="12_gamemgr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_001"]
 sky_top_color = Color(0.4, 0.7, 1.0, 1)
@@ -36,7 +39,41 @@ size = Vector3(24, 0.2, 20)
 [sub_resource type="StandardMaterial3D" id="FloorMaterial"]
 albedo_color = Color(0.35, 0.6, 0.25, 1)
 
+[sub_resource type="StyleBoxFlat" id="GameOverPanelStyle"]
+bg_color = Color(0.12, 0.14, 0.18, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.78, 0.3, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+
+[sub_resource type="BoxShape3D" id="FenceHShape"]
+size = Vector3(24, 1.5, 0.4)
+
+[sub_resource type="BoxMesh" id="FenceHMesh"]
+size = Vector3(24, 0.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="FenceVShape"]
+size = Vector3(0.4, 1.5, 20)
+
+[sub_resource type="BoxMesh" id="FenceVMesh"]
+size = Vector3(0.3, 0.8, 20)
+
+[sub_resource type="StandardMaterial3D" id="FenceMat"]
+albedo_color = Color(0.52, 0.34, 0.18, 1)
+
 [node name="GameScene" type="Node3D"]
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("12_gamemgr")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_001")
@@ -62,6 +99,46 @@ shape = SubResource("FloorShape")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("FloorMesh")
 surface_material_override/0 = SubResource("FloorMaterial")
+
+[node name="FenceWalls" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="NorthCol" type="CollisionShape3D" parent="FenceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -9.8)
+shape = SubResource("FenceHShape")
+
+[node name="NorthMesh" type="MeshInstance3D" parent="FenceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -9.8)
+mesh = SubResource("FenceHMesh")
+surface_material_override/0 = SubResource("FenceMat")
+
+[node name="SouthCol" type="CollisionShape3D" parent="FenceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 9.8)
+shape = SubResource("FenceHShape")
+
+[node name="SouthMesh" type="MeshInstance3D" parent="FenceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 9.8)
+mesh = SubResource("FenceHMesh")
+surface_material_override/0 = SubResource("FenceMat")
+
+[node name="WestCol" type="CollisionShape3D" parent="FenceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 0.75, 0)
+shape = SubResource("FenceVShape")
+
+[node name="WestMesh" type="MeshInstance3D" parent="FenceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 0.4, 0)
+mesh = SubResource("FenceVMesh")
+surface_material_override/0 = SubResource("FenceMat")
+
+[node name="EastCol" type="CollisionShape3D" parent="FenceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0.75, 0)
+shape = SubResource("FenceVShape")
+
+[node name="EastMesh" type="MeshInstance3D" parent="FenceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0.4, 0)
+mesh = SubResource("FenceVMesh")
+surface_material_override/0 = SubResource("FenceMat")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
@@ -89,8 +166,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
 [node name="MesinPasteurisasi1" parent="Stations" instance=ExtResource("5_pasteur")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
 
+[node name="MesinPasteurisasi2" parent="Stations" instance=ExtResource("5_pasteur")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 3)
+IsPurchased = false
+PurchaseCost = 300
+
 [node name="MesinFermentasi1" parent="Stations" instance=ExtResource("6_ferment")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
+
+[node name="MesinFermentasi2" parent="Stations" instance=ExtResource("6_ferment")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 3)
+IsPurchased = false
+PurchaseCost = 300
+
+[node name="StasiunPengemasan1" parent="Stations" instance=ExtResource("10_kemas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 3)
 
 [node name="KiosPenjualan1" parent="Stations" instance=ExtResource("7_kios")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
@@ -107,46 +197,193 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 15
 
-[node name="TopBar" type="HBoxContainer" parent="HUD/MarginContainer"]
+[node name="Layout" type="VBoxContainer" parent="HUD/MarginContainer"]
 layout_mode = 2
-size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
 
-[node name="MoneyLabel" type="Label" parent="HUD/MarginContainer/TopBar"]
+[node name="TopBar" type="HBoxContainer" parent="HUD/MarginContainer/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="MoneyLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "💰 $0"
 
-[node name="Spacer" type="Control" parent="HUD/MarginContainer/TopBar"]
+[node name="StageLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "🏆 Tahap 1: Peternak Pemula"
+
+[node name="Spacer" type="Control" parent="HUD/MarginContainer/Layout/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TimerLabel" type="Label" parent="HUD/MarginContainer/TopBar"]
+[node name="ShopButton" type="Button" parent="HUD/MarginContainer/Layout/TopBar"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "🛒 Toko [B]"
+
+[node name="TimerLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "⏱ 02:00"
+text = "⏱ 03:00"
 horizontal_alignment = 2
 
-[node name="OrdersPanel" type="PanelContainer" parent="HUD/MarginContainer"]
+[node name="OrdersPanel" type="PanelContainer" parent="HUD/MarginContainer/Layout"]
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 0
-anchor_top = 0.0
-offset_top = 60
 
-[node name="OrdersLabel" type="Label" parent="HUD/MarginContainer/OrdersPanel"]
+[node name="OrdersLabel" type="Label" parent="HUD/MarginContainer/Layout/OrdersPanel"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "📋 Pesanan: (kosong)"
+text = "📋 Pesanan: (menunggu...)"
 
-[node name="StatusLabel" type="Label" parent="HUD/MarginContainer"]
+[node name="ToastLabel" type="Label" parent="HUD/MarginContainer/Layout"]
+visible = false
 layout_mode = 2
-size_flags_vertical = 8
-theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "✅ +$200! Paket Deluxe"
+horizontal_alignment = 1
+
+[node name="SpacerBottom" type="Control" parent="HUD/MarginContainer/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="HUD/MarginContainer/Layout"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
 text = "Tekan E untuk mulai!"
 horizontal_alignment = 1
-vertical_alignment = 2
+
+[node name="GameOverOverlay" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD/GameOverOverlay/CenterContainer"]
+custom_minimum_size = Vector2(520, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("GameOverPanelStyle")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "⏰ WAKTU RONDE HABIS!"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GameOverStatsLabel" type="Label" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+text = "📦 Pengiriman Berhasil: 0
+💰 Uang Saat Ini: $0
+🏆 Tahap 1: Peternak Pemula"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="GameOverShopButton" type="Button" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer/Buttons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "🛒 Toko Upgrade [B]"
+
+[node name="RestartButton" type="Button" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer/Buttons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "🔄 Main Ronde Baru [R]"
+
+[node name="PauseOverlay" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD/PauseOverlay/CenterContainer"]
+custom_minimum_size = Vector2(420, 280)
+layout_mode = 2
+theme_override_styles/panel = SubResource("GameOverPanelStyle")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PauseOverlay/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "⏸️ GAME DIJEDA"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "▶️ Lanjutkan [Esc]"
+
+[node name="PauseShopButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🛒 Toko Upgrade [B]"
+
+[node name="PauseRestartButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🔄 Mulai Ronde Baru"
+
+[node name="ShopUI" parent="." instance=ExtResource("11_shop")]

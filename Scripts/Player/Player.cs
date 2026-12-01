@@ -6,7 +6,7 @@ using Godot;
 /// Menggunakan CharacterBody3D untuk movement + collision.
 /// Implements IDairyObjectParent agar bisa memegang DairyObject.
 /// </summary>
-public partial class Player : CharacterBody3D, IDairyObjectParent
+public partial class Player : CharacterBody3D, IDairyObjectParent, IUpgradeable
 {
     // ========== SINGLETON ==========
     /// <summary>Static instance — mirip singleton pattern di Unity.</summary>
@@ -30,9 +30,14 @@ public partial class Player : CharacterBody3D, IDairyObjectParent
     private DairyObject _dairyObject;
     private BaseStation _selectedStation;
     private Vector3 _lastInteractDir = Vector3.Forward;
+    private int _upgradeLevel = 1;
+    private Node3D _playerVisual;
+    private float _walkBobTimer;
 
     /// <summary>Apakah player sedang berjalan? (untuk animasi)</summary>
     public bool IsWalking { get; private set; }
+    public int UpgradeLevel => _upgradeLevel;
+    public int MaxUpgradeLevel => 3;
 
     // ========== LIFECYCLE ==========
 
@@ -43,6 +48,7 @@ public partial class Player : CharacterBody3D, IDairyObjectParent
         // Ambil referensi child nodes
         _gameInput = GetNode<GameInput>("GameInput");
         _dairyObjectHoldPoint = GetNode<Node3D>("DairyObjectHoldPoint");
+        _playerVisual = GetNodeOrNull<Node3D>("PlayerVisual");
 
         // Connect signals dari GameInput
         _gameInput.OnInteractAction += GameInput_OnInteractAction;
@@ -53,8 +59,23 @@ public partial class Player : CharacterBody3D, IDairyObjectParent
 
     public override void _PhysicsProcess(double delta)
     {
+        if (IsInputBlocked())
+        {
+            IsWalking = false;
+            return;
+        }
+
         HandleMovement(delta);
         HandleInteractions();
+    }
+
+    private static bool IsInputBlocked()
+    {
+        if (GameManager.Instance == null) return false;
+        var s = GameManager.Instance.CurrentState;
+        return s == GameManager.GameState.GameOver
+            || s == GameManager.GameState.Shopping
+            || s == GameManager.GameState.Paused;
     }
 
     // ========== MOVEMENT ==========
@@ -75,13 +96,24 @@ public partial class Player : CharacterBody3D, IDairyObjectParent
         // Tracking state jalan (untuk animasi nanti)
         IsWalking = moveDir != Vector3.Zero;
 
-        // Smooth rotation menghadap arah gerak
+        // Smooth rotation menghadap arah gerak + animasi jalan
         if (IsWalking)
         {
             float targetAngle = Mathf.Atan2(moveDir.X, moveDir.Z);
             float currentY = Rotation.Y;
             float newY = Mathf.LerpAngle(currentY, targetAngle, (float)delta * _rotateSpeed);
             Rotation = new Vector3(0, newY, 0);
+
+            if (_playerVisual != null)
+            {
+                _walkBobTimer += (float)delta * 14f;
+                _playerVisual.Position = new Vector3(0, Mathf.Abs(Mathf.Sin(_walkBobTimer)) * 0.08f, 0);
+            }
+        }
+        else if (_playerVisual != null)
+        {
+            _walkBobTimer = 0f;
+            _playerVisual.Position = _playerVisual.Position.Lerp(Vector3.Zero, (float)delta * 12f);
         }
     }
 
@@ -136,6 +168,8 @@ public partial class Player : CharacterBody3D, IDairyObjectParent
     /// <summary>Tombol E ditekan — interact dengan station yang dipilih.</summary>
     private void GameInput_OnInteractAction()
     {
+        if (IsInputBlocked()) return;
+
         if (_selectedStation != null)
         {
             _selectedStation.Interact(this);
@@ -145,6 +179,8 @@ public partial class Player : CharacterBody3D, IDairyObjectParent
     /// <summary>Tombol F ditekan — interact alternatif.</summary>
     private void GameInput_OnInteractAlternateAction()
     {
+        if (IsInputBlocked()) return;
+
         if (_selectedStation != null)
         {
             _selectedStation.InteractAlternate(this);
@@ -171,10 +207,61 @@ public partial class Player : CharacterBody3D, IDairyObjectParent
         if (dairyObject != null)
         {
             EmitSignal(SignalName.OnPickedSomething);
+            SoundManager.Instance?.Play("pickup");
         }
     }
 
     public DairyObject GetDairyObject() => _dairyObject;
     public bool HasDairyObject() => _dairyObject != null;
-    public void ClearDairyObject() => _dairyObject = null;
+    public void ClearDairyObject()
+    {
+        _dairyObject = null;
+        SoundManager.Instance?.Play("drop");
+    }
+
+    // ========== IUpgradeable IMPLEMENTATION ==========
+
+    public string GetUpgradeTitle() => $"Sepatu Boot Juragan (Lv.{_upgradeLevel})";
+
+    public string GetUpgradeDescription() => _upgradeLevel switch
+    {
+        1 => "Kecepatan lari +25% (9 m/s)",
+        2 => "Kecepatan lari +55% (11 m/s)",
+        _ => "Kecepatan Maksimal (MAX)"
+    };
+
+    public int GetUpgradeCost() => _upgradeLevel switch
+    {
+        1 => 60,
+        2 => 150,
+        _ => 0
+    };
+
+    public bool IsMaxLevel() => _upgradeLevel >= MaxUpgradeLevel;
+
+    public bool TryUpgrade()
+    {
+        if (IsMaxLevel() || GameManager.Instance == null) return false;
+
+        int cost = GetUpgradeCost();
+        if (GameManager.Instance.SpendMoney(cost))
+        {
+            SetUpgradeLevel(_upgradeLevel + 1);
+            SoundManager.Instance?.Play("upgrade");
+            GD.Print($"[Player] Sepatu Boot upgraded ke Lv.{_upgradeLevel}! MoveSpeed = {_moveSpeed}");
+            return true;
+        }
+        return false;
+    }
+
+    public void SetUpgradeLevel(int level)
+    {
+        _upgradeLevel = Mathf.Clamp(level, 1, MaxUpgradeLevel);
+        _moveSpeed = _upgradeLevel switch
+        {
+            2 => 9f,
+            3 => 11f,
+            _ => 7f
+        };
+    }
 }

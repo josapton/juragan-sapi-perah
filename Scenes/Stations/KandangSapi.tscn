@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Stations/KandangSapi.cs" id="1_station"]
 [ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
@@ -7,13 +7,33 @@
 size = Vector3(2.0, 1.2, 2.0)
 
 [sub_resource type="BoxMesh" id="BoxMesh_001"]
-size = Vector3(2.0, 1.2, 2.0)
+size = Vector3(2.0, 0.7, 2.0)
 
 [sub_resource type="StandardMaterial3D" id="Material_001"]
 albedo_color = Color(0.55, 0.35, 0.2, 1)
 
+[sub_resource type="BoxMesh" id="CowBodyMesh"]
+size = Vector3(1.1, 0.65, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="CowWhiteMat"]
+albedo_color = Color(0.96, 0.96, 0.94, 1)
+
+[sub_resource type="BoxMesh" id="CowSpotMesh"]
+size = Vector3(0.45, 0.67, 0.67)
+
+[sub_resource type="StandardMaterial3D" id="CowBlackMat"]
+albedo_color = Color(0.15, 0.15, 0.17, 1)
+
+[sub_resource type="BoxMesh" id="CowHeadMesh"]
+size = Vector3(0.42, 0.42, 0.44)
+
+[sub_resource type="BoxMesh" id="CowSnoutMesh"]
+size = Vector3(0.18, 0.22, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="CowSnoutMat"]
+albedo_color = Color(0.95, 0.72, 0.75, 1)
+
 [sub_resource type="StandardMaterial3D" id="Material_002"]
-albedo_color = Color(1.0, 0.9, 0.2, 1)
 transparency = 1
 albedo_color = Color(1.0, 0.9, 0.2, 0.5)
 
@@ -27,15 +47,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_001")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 mesh = SubResource("BoxMesh_001")
 surface_material_override/0 = SubResource("Material_001")
 
+[node name="CowVisual" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+
+[node name="Body" type="MeshInstance3D" parent="CowVisual"]
+mesh = SubResource("CowBodyMesh")
+surface_material_override/0 = SubResource("CowWhiteMat")
+
+[node name="Spot" type="MeshInstance3D" parent="CowVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+mesh = SubResource("CowSpotMesh")
+surface_material_override/0 = SubResource("CowBlackMat")
+
+[node name="Head" type="MeshInstance3D" parent="CowVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.15, 0)
+mesh = SubResource("CowHeadMesh")
+surface_material_override/0 = SubResource("CowWhiteMat")
+
+[node name="Snout" type="MeshInstance3D" parent="CowVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.06, 0)
+mesh = SubResource("CowSnoutMesh")
+surface_material_override/0 = SubResource("CowSnoutMat")
+
 [node name="DairyObjectHoldPoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="StationLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+billboard = 1
+text = "🐄 Sapi Lokal
+(Lv.1)"
+font_size = 32
+outline_size = 8
 
 [node name="SelectedVisual" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 mesh = SubResource("BoxMesh_001")
 surface_material_override/0 = SubResource("Material_002")
 script = ExtResource("2_visual")

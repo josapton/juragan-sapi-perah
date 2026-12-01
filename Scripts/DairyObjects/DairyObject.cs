@@ -10,6 +10,9 @@ public partial class DairyObject : Node3D
     /// <summary>Data resource produk ini (nama, icon, harga).</summary>
     [Export] public DairyObjectSO DairyObjectSO { get; private set; }
 
+    /// <summary>Bonus kualitas dari breed sapi (0 untuk standar).</summary>
+    public int QualityBonus { get; set; } = 0;
+
     private IDairyObjectParent _dairyObjectParent;
 
     /// <summary>
@@ -55,7 +58,7 @@ public partial class DairyObject : Node3D
     /// Factory method — buat DairyObject baru dari DairyObjectSO.
     /// Mirip dengan SpawnKitchenObject() di Kitchen Chaos.
     /// </summary>
-    public static DairyObject SpawnDairyObject(DairyObjectSO dairyObjectSO, IDairyObjectParent parent)
+    public static DairyObject SpawnDairyObject(DairyObjectSO dairyObjectSO, IDairyObjectParent parent, int qualityBonus = 0)
     {
         if (dairyObjectSO.Prefab == null)
         {
@@ -65,27 +68,23 @@ public partial class DairyObject : Node3D
 
         DairyObject dairyObject = dairyObjectSO.Prefab.Instantiate<DairyObject>();
         dairyObject.DairyObjectSO = dairyObjectSO;
+        dairyObject.QualityBonus = qualityBonus;
         dairyObject.SetDairyObjectParent(parent);
 
         return dairyObject;
     }
 
     /// <summary>
-    /// Cek apakah DairyObject ini sudah punya parent yang memegang.
+    /// Cek apakah DairyObject ini adalah PaketDairy (kemasan).
     /// </summary>
-    public bool TryGetPlate(out PlateObject plateObject)
+    public bool TryGetPaket(out PaketDairy paketDairy)
     {
-        // TODO: Implementasi nanti di Phase 3 (Stasiun Pengemasan)
-        plateObject = null;
+        if (this is PaketDairy paket)
+        {
+            paketDairy = paket;
+            return true;
+        }
+        paketDairy = null;
         return false;
     }
-}
-
-/// <summary>
-/// Placeholder class untuk PlateObject — akan diimplementasi di Phase 3.
-/// Mirip dengan PlateKitchenObject di Kitchen Chaos.
-/// </summary>
-public partial class PlateObject : DairyObject
-{
-    // TODO: Implementasi pengemasan produk dairy
 }
