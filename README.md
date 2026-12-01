@@ -1,66 +1,78 @@
-# Juragan Sapi Perah
+# 🐄 Juragan Sapi Perah
 
-**Juragan Sapi Perah** adalah game simulasi manajemen peternakan sapi perah yang masih dalam proses pengerjaan. Pemain mengelola alur produksi dairy: memperoleh susu, mengolahnya, lalu memenuhi pesanan. Ke depannya, game direncanakan memiliki sistem ekonomi dan progression untuk mengembangkan peternakan.
+**Juragan Sapi Perah** adalah game simulasi manajemen peternakan sapi perah 3D bergaya *Kitchen Chaos* yang dibangun menggunakan **Godot Engine 4.7.2 .NET (C#)**. Pemain mengelola alur produksi dairy dari memerah sapi, memproses susu, mengemas paket pesanan, menjual di kios, hingga menginvestasikan keuntungan untuk membeli mesin baru dan meng-upgrade peternakan.
 
-> **Status: Dalam pengembangan.** Proyek ini masih berupa prototipe; fitur, konten, dan mekanik dapat berubah. Fitur yang tercantum di bagian rencana belum tentu sudah tersedia di dalam game.
+> **Status: Playable Prototype (Core Loop & Progression Lengkap).** Semua mekanik inti sudah berjalan dengan model 3D low-poly prosedural dan audio sintetis; aset 3D eksternal, Main Menu terpisah, dan beberapa fitur ekspansi lanjutan masih dalam daftar rencana.
 
-## Konsep permainan
+---
 
-Rencananya, pemain akan:
+## 🎮 Fitur yang Sudah Diimplementasikan
 
-1. Memerah sapi untuk mendapatkan susu mentah.
-2. Mengolah susu melalui proses seperti pasteurisasi atau fermentasi.
-3. Membawa produk ke kios penjualan untuk memenuhi pesanan sebelum kedaluwarsa.
-4. Menggunakan hasil penjualan untuk membeli sapi dan peralatan serta meningkatkan fasilitas.
+- **Kontrol & Interaksi:** Gerakan 3D top-down (`WASD` / Arrow Keys), animasi jalan, deteksi raycast station dengan highlight visual (`E` untuk interact, `F` untuk ganti mode resep).
+- **Kandang Sapi:** Memerah susu mentah dengan model sapi low-poly animasi idle. Dapat di-upgrade dari **Sapi Lokal → Sapi Holstein (+\$10 kualitas) → Sapi Simmental (+\$25 kualitas)**.
+- **Mesin Pasteurisasi:** Mengolah *Susu Mentah → Susu Segar* dengan state machine (`Idle → Processing → Done → Burned`), progress bar 3D, label indikator status (`SIAP AMBIL!`, `Hampir Gosong!`), dan upgrade Lv.1–3 (Lv.3 memiliki fitur **Auto-Stop** anti gosong).
+- **Mesin Fermentasi:** Mengolah *Susu Mentah → Yogurt / Keju* (tekan `F` untuk mengganti target produk) dengan upgrade kecepatan Lv.1–3.
+- **Stasiun Pengemasan (`PaketDairy`):** Menggabungkan **Susu Segar + Yogurt + Keju** menjadi **Paket Deluxe** untuk memenuhi pesanan bernilai tinggi.
+- **Sistem Pesanan (`OrderManager`):** Spawn pesanan dinamis (*Susu Segar*, *Yogurt Segar*, *Keju Sapi*, *Paket Deluxe*), timer kedaluwarsa, dan bonus kecepatan (`+25%`).
+- **Toko & Progression (`ShopUI`, tombol `B`):**
+  - 5 Tahap Peternakan (*Peternak Pemula* → *Peternak Berkembang* → *Peternak Maju* → *Juragan Sapi* → *Raja Dairy*).
+  - Beli unit mesin tambahan (**Mesin Pasteurisasi Baru** & **Mesin Fermentasi Baru**).
+  - Upgrade **Sepatu Boot Juragan** (kecepatan gerak pemain Lv.1–3).
+- **Save/Load Otomatis (`SaveManager`):** Menyimpan uang, total penghasilan, tahap, mesin yang dibeli, dan level upgrade ke `user://savegame.json` (dengan opsi *Reset Progress* di Toko).
+- **UI, Pause, & Audio:** HUD uang/tahap/timer/pesanan, toast notifikasi, Menu Pause (`Esc`), layar Game Over (`R` untuk ronde baru), pagar pembatas arena, dan efek suara prosedural (`SoundManager`).
 
-Produk yang direncanakan mencakup susu segar, yogurt, dan keju. Visi pengembangan jangka panjang juga mencakup perawatan dan peningkatan level sapi, beragam peralatan, achievement, serta progression dari peternak pemula hingga Raja Dairy.
+---
 
-## Kondisi prototipe
+## 🛠️ Teknologi
 
-Struktur proyek saat ini sudah memiliki scene dan script awal untuk pemain, stasiun peternakan, objek dairy, pemrosesan, pesanan, dan HUD. Semua itu masih bagian dari pengerjaan prototipe dan belum mewakili game final.
-
-Detail visi, rancangan mekanik, dan tahapan pengembangan tersedia di [game-design-document.md](./game-design-document.md).
-
-## Teknologi
-
-- [Godot Engine](https://godotengine.org/) **4.7.2 .NET**
+- [Godot Engine](https://godotengine.org/) **4.7.2 .NET (Mono)**
 - **C#** dengan target **.NET 8.0**
-- Proyek 3D dengan kontrol bergaya top-down
+- **Jolt Physics** & **GL Compatibility** renderer
 
-## Menjalankan proyek
+---
 
-1. Pasang Godot **4.7.2 .NET** dan .NET SDK yang dapat membangun target `net8.0`.
+## 🚀 Cara Menjalankan
+
+1. Pasang **Godot 4.7.2 .NET** dan **.NET SDK** (`.NET 8.0+`).
 2. Clone atau unduh repositori ini.
-3. Buka `project.godot` menggunakan Godot .NET.
-4. Jalankan proyek dari editor Godot.
+3. Buka `project.godot` menggunakan **Godot .NET**.
+4. Klik **Build (`Ctrl+Shift+B`)** lalu tekan **Play (`F5`)**.
 
-Scene utama yang dikonfigurasi adalah `Scenes/Main/GameScene.tscn`.
+Scene utama: `Scenes/Main/GameScene.tscn`.
 
-## Kontrol prototipe
+---
+
+## 🎹 Kontrol
 
 | Aksi | Tombol |
 |---|---|
-| Bergerak | `W` `A` `S` `D` atau tombol panah |
-| Interaksi | `E` |
-| Interaksi alternatif | `F` |
+| Bergerak | `W` `A` `S` `D` atau Arrow Keys |
+| Interact (Ambil / Taruh / Proses / Jual) | `E` |
+| Ganti Mode Resep Fermentasi (Yogurt ↔ Keju) | `F` |
+| Buka / Tutup Toko Upgrade | `B` |
+| Pause / Jeda Game | `Esc` |
+| Mulai Ronde Baru (saat Game Over) | `R` |
 
-## Struktur proyek
+---
+
+## 📁 Struktur Proyek
 
 ```text
-Assets/       Aset seni, audio, dan font
-Resources/    Data produk dairy dan resep
-Scenes/       Scene permainan, pemain, stasiun, dan UI
-Scripts/      Logika pemain, objek, stasiun, manajer, dan UI
-project.godot Konfigurasi proyek Godot
+Assets/       Folder aset seni, audio, dan font
+Resources/    Godot Resource (.tres) untuk DairyObjectSO & RecipeSO
+Scenes/       Scene permainan, player, stations, dairy objects, dan UI
+Scripts/      Logika C# (Player, Stations, DairyObjects, Managers, Progression, UI)
+project.godot Konfigurasi proyek Godot & input mapping
 ```
 
-## Rencana pengembangan
+---
 
-Garis besar tahapan dalam dokumen desain:
+## 📋 Rencana Pengembangan Lanjutan (Sesuai GDD)
 
-- Fondasi kontrol pemain, lingkungan, dan interaksi.
-- Alur produksi dairy serta sistem pesanan.
-- Sistem ekonomi, toko, upgrade, dan progression.
-- Penyempurnaan UI, audio, visual, dan balancing.
+Fitur dari [game-design-document.md](./game-design-document.md) yang disiapkan untuk iterasi berikutnya:
 
-Belum semua tahapan tersebut diimplementasikan. Proyek ini dikembangkan secara bertahap, dan kontribusi maupun masukan sangat dihargai.
+- [ ] Sistem perawatan sapi (beri makan, bersihkan kandang, mandikan) & leveling per sapi
+- [ ] Kulkas / Cold Storage & mesin pemerahan otomatis
+- [ ] Produk lanjutan (Mentega, Es Krim) & Main Menu terpisah
+- [ ] Sistem Achievement dengan reward
+- [ ] Penggantian model placeholder dengan aset 3D `.glb` dan audio `.wav`/`.ogg` khusus

@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/DairyObjects/PaketDairy.cs" id="1_paket"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_001"]
+size = Vector3(0.4, 0.15, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_001"]
+albedo_color = Color(0.85, 0.72, 0.52, 1)
+
+[node name="DairyObject_PaketDairy" type="Node3D"]
+script = ExtResource("1_paket")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+mesh = SubResource("BoxMesh_001")
+surface_material_override/0 = SubResource("Material_001")
+
+[node name="ContentsLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+billboard = 1
+text = "📦 Kosong"
+font_size = 24
+outline_size = 6

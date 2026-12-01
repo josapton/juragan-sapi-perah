@@ -3,8 +3,7 @@ using System.Collections.Generic;
 
 /// <summary>
 /// OrderManager — mengelola pesanan customer yang masuk secara random.
-/// Mirip dengan DeliveryManager di Kitchen Chaos (Unity).
-/// Pesanan muncul secara berkala, pemain harus memenuhinya sebelum timeout.
+/// Mendukung pesanan single-item maupun multi-item (menggunakan PaketDairy).
 /// </summary>
 public partial class OrderManager : Node
 {
@@ -15,26 +14,17 @@ public partial class OrderManager : Node
 
     // ========== EXPORTS ==========
     [ExportGroup("Order Settings")]
-    /// <summary>Daftar resep yang bisa dipesan customer.</summary>
     [Export] private RecipeSO[] _availableRecipes;
-
-    /// <summary>Interval spawn pesanan baru (detik).</summary>
     [Export] private float _spawnOrderInterval = 10f;
-
-    /// <summary>Maksimal pesanan aktif bersamaan.</summary>
     [Export] private int _maxOrders = 4;
-
-    /// <summary>Waktu timeout per pesanan (detik). 0 = tidak ada timeout.</summary>
-    [Export] private float _orderTimeout = 60f;
+    [Export] private float _orderTimeout = 75f;
 
     // ========== PRIVATE ==========
     private readonly List<OrderData> _waitingOrders = new();
     private float _spawnTimer;
 
-    /// <summary>Data pesanan aktif.</summary>
     public IReadOnlyList<OrderData> WaitingOrders => _waitingOrders.AsReadOnly();
 
-    // ========== ORDER DATA CLASS ==========
     public class OrderData
     {
         public RecipeSO Recipe;
@@ -46,25 +36,48 @@ public partial class OrderManager : Node
 
     public override void _Ready()
     {
-        // Spawn pesanan pertama setelah delay singkat
-        _spawnTimer = _spawnOrderInterval - 3f;
+        // Auto-load semua RecipeSO jika belum di-assign
+        if (_availableRecipes == null || _availableRecipes.Length == 0)
+        {
+            AutoLoadRecipes();
+        }
+
+        _spawnTimer = _spawnOrderInterval - 2f;
         GD.Print($"[OrderManager] Ready! {_availableRecipes?.Length ?? 0} recipes available.");
+    }
+
+    private void AutoLoadRecipes()
+    {
+        string[] paths =
+        {
+            "res://Resources/Recipes/RecipeSusuSegar.tres",
+            "res://Resources/Recipes/RecipeYogurt.tres",
+            "res://Resources/Recipes/RecipeKeju.tres",
+            "res://Resources/Recipes/RecipePaketDeluxe.tres"
+        };
+
+        var loaded = new List<RecipeSO>();
+        foreach (string path in paths)
+        {
+            var recipe = GD.Load<RecipeSO>(path);
+            if (recipe != null) loaded.Add(recipe);
+        }
+
+        _availableRecipes = loaded.ToArray();
     }
 
     public override void _Process(double delta)
     {
-        // Hanya proses saat game berjalan (dengan null-check untuk safety)
         if (GameManager.Instance == null || !GameManager.Instance.IsGamePlaying()) return;
 
-        // Timer spawn pesanan baru
+        // Spawn langsung jika belum ada pesanan sama sekali
         _spawnTimer += (float)delta;
-        if (_spawnTimer >= _spawnOrderInterval && _waitingOrders.Count < _maxOrders)
+        if ((_waitingOrders.Count == 0 || _spawnTimer >= _spawnOrderInterval) && _waitingOrders.Count < _maxOrders)
         {
             _spawnTimer = 0f;
             SpawnOrder();
         }
 
-        // Update timeout setiap pesanan
         if (_orderTimeout > 0)
         {
             for (int i = _waitingOrders.Count - 1; i >= 0; i--)
@@ -83,64 +96,96 @@ public partial class OrderManager : Node
     // ========== PUBLIC METHODS ==========
 
     /// <summary>
-    /// Coba deliver pesanan. Cocokkan DairyObject dengan pesanan yang ada.
-    /// Return true jika berhasil fulfill pesanan.
+    /// Coba deliver pesanan — mendukung single-item maupun PaketDairy multi-item!
     /// </summary>
     public bool TryDeliverOrder(DairyObject dairyObject)
     {
         if (_availableRecipes == null || _availableRecipes.Length == 0) return false;
 
-        DairyObjectSO deliveredSO = dairyObject.DairyObjectSO;
+        bool isPaket = dairyObject.TryGetPaket(out PaketDairy paket);
 
         for (int i = 0; i < _waitingOrders.Count; i++)
         {
             RecipeSO recipe = _waitingOrders[i].Recipe;
+            if (recipe.RequiredItems == null || recipe.RequiredItems.Length == 0) continue;
 
-            // Untuk Phase 2: single-item order matching
-            if (recipe.RequiredItems != null && recipe.RequiredItems.Length == 1)
+            bool matched = false;
+
+            if (isPaket)
             {
-                if (recipe.RequiredItems[0] == deliveredSO)
+                matched = DoesPaketMatchRecipe(paket, recipe);
+            }
+            else if (recipe.RequiredItems.Length == 1)
+            {
+                matched = recipe.RequiredItems[0].ObjectName == dairyObject.DairyObjectSO.ObjectName;
+            }
+
+            if (matched)
+            {
+                int reward = recipe.RewardMoney + dairyObject.QualityBonus;
+
+                float timeRatio = _orderTimeout > 0 ? _waitingOrders[i].TimeRemaining / _orderTimeout : 0f;
+                if (timeRatio > 0.5f)
                 {
-                    // Match! Fulfill order
-                    int reward = recipe.RewardMoney;
-
-                    // Bonus untuk pengiriman cepat (>50% waktu tersisa)
-                    float timeRatio = _waitingOrders[i].TimeRemaining / _orderTimeout;
-                    if (timeRatio > 0.5f)
-                    {
-                        int speedBonus = Mathf.RoundToInt(reward * 0.25f);
-                        reward += speedBonus;
-                        GD.Print($"[OrderManager] ⚡ Speed bonus! +${speedBonus}");
-                    }
-
-                    GameManager.Instance.AddMoney(reward);
-                    GameManager.Instance.DeliverySuccess();
-
-                    _waitingOrders.RemoveAt(i);
-                    EmitSignal(SignalName.OnOrderCompleted);
-
-                    GD.Print($"[OrderManager] ✅ Pesanan terpenuhi: {recipe.RecipeName} → +${reward}");
-                    return true;
+                    int speedBonus = Mathf.RoundToInt(recipe.RewardMoney * 0.25f);
+                    reward += speedBonus;
+                    GD.Print($"[OrderManager] ⚡ Speed bonus! +${speedBonus}");
                 }
+
+                GameManager.Instance.AddMoney(reward);
+                GameManager.Instance.DeliverySuccess();
+                GameManager.Instance.ShowNotification($"✅ +${reward}! {recipe.RecipeName}");
+                SoundManager.Instance?.Play("cash");
+
+                _waitingOrders.RemoveAt(i);
+                EmitSignal(SignalName.OnOrderCompleted);
+
+                GD.Print($"[OrderManager] ✅ Pesanan terpenuhi: {recipe.RecipeName} → +${reward}");
+                return true;
             }
         }
 
         return false;
     }
 
+    private static bool DoesPaketMatchRecipe(PaketDairy paket, RecipeSO recipe)
+    {
+        if (paket.ContentList.Count != recipe.RequiredItems.Length) return false;
+
+        foreach (DairyObjectSO required in recipe.RequiredItems)
+        {
+            bool found = false;
+            foreach (DairyObjectSO inPaket in paket.ContentList)
+            {
+                if (inPaket.ObjectName == required.ObjectName)
+                {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) return false;
+        }
+        return true;
+    }
+
     // ========== PRIVATE ==========
 
-    /// <summary>Spawn pesanan baru secara random.</summary>
     private void SpawnOrder()
     {
-        if (_availableRecipes == null || _availableRecipes.Length == 0)
-        {
-            GD.PrintErr("[OrderManager] Tidak ada recipe yang tersedia!");
-            return;
-        }
+        if (_availableRecipes == null || _availableRecipes.Length == 0) return;
 
-        int randomIndex = (int)(GD.Randf() * _availableRecipes.Length);
-        RecipeSO recipe = _availableRecipes[randomIndex];
+        // Tahap 1: hanya pesanan single item dulu; Tahap 2+: semua termasuk Paket Deluxe
+        int stage = GameManager.Instance?.CurrentStage ?? 1;
+        var eligible = new List<RecipeSO>();
+        foreach (var r in _availableRecipes)
+        {
+            if (stage == 1 && r.RequiredItems != null && r.RequiredItems.Length > 1) continue;
+            eligible.Add(r);
+        }
+        if (eligible.Count == 0) eligible.AddRange(_availableRecipes);
+
+        int randomIndex = (int)(GD.Randf() * eligible.Count);
+        RecipeSO recipe = eligible[randomIndex];
 
         OrderData newOrder = new OrderData
         {

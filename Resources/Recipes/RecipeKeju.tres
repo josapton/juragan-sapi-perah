@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RecipeSO" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/DairyObjects/RecipeSO.cs" id="1_script"]
+[ext_resource type="Resource" path="res://Resources/DairyObjects/Keju.tres" id="2_item"]
+
+[resource]
+script = ExtResource("1_script")
+RecipeName = "Keju Sapi"
+RequiredItems = Array[Object]([ExtResource("2_item")])
+RewardMoney = 75

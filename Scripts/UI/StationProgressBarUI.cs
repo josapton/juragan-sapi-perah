@@ -22,6 +22,9 @@ public partial class StationProgressBarUI : Node3D
 
     public override void _Ready()
     {
+        _barBackground ??= GetNodeOrNull<MeshInstance3D>("Background");
+        _barFill ??= GetNodeOrNull<MeshInstance3D>("Fill");
+
         // Clone material agar setiap instance punya material sendiri
         if (_barFill != null)
         {
@@ -36,6 +39,7 @@ public partial class StationProgressBarUI : Node3D
                 _fillMaterial = new StandardMaterial3D();
                 _fillMaterial.AlbedoColor = _processingColor;
             }
+            _fillMaterial.ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded;
             _barFill.MaterialOverride = _fillMaterial;
 
             // Ambil lebar bar dari mesh
