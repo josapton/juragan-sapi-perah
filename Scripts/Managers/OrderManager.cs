@@ -53,6 +53,8 @@ public partial class OrderManager : Node
             "res://Resources/Recipes/RecipeSusuSegar.tres",
             "res://Resources/Recipes/RecipeYogurt.tres",
             "res://Resources/Recipes/RecipeKeju.tres",
+            "res://Resources/Recipes/RecipeMentega.tres",
+            "res://Resources/Recipes/RecipeEsKrim.tres",
             "res://Resources/Recipes/RecipePaketDeluxe.tres"
         };
 

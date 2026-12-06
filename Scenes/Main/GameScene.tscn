@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://Scenes/Stations/MejaKerja.tscn" id="2_meja"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Stations/StasiunPengemasan.tscn" id="10_kemas"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/ShopUI.tscn" id="11_shop"]
 [ext_resource type="Script" path="res://Scripts/Managers/GameManager.cs" id="12_gamemgr"]
+[ext_resource type="PackedScene" path="res://Scenes/Stations/Kulkas.tscn" id="13_kulkas"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_001"]
 sky_top_color = Color(0.4, 0.7, 1.0, 1)
@@ -187,6 +188,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 
 [node name="TempatLimbah1" parent="Stations" instance=ExtResource("4_limbah")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3)
+
+[node name="Kulkas1" parent="Stations" instance=ExtResource("13_kulkas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 3)
+IsPurchased = false
+PurchaseCost = 200
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("9_hud")
@@ -385,5 +391,11 @@ custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "🔄 Mulai Ronde Baru"
+
+[node name="PauseMainMenuButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🏠 Kembali ke Main Menu"
 
 [node name="ShopUI" parent="." instance=ExtResource("11_shop")]

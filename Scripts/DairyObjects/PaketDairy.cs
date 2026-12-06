@@ -58,7 +58,9 @@ public partial class PaketDairy : DairyObject
     {
         return item.ObjectName == "Susu Segar"
             || item.ObjectName == "Yogurt"
-            || item.ObjectName == "Keju";
+            || item.ObjectName == "Keju"
+            || item.ObjectName == "Mentega"
+            || item.ObjectName == "Es Krim";
     }
 
     private void UpdateContentsVisual()

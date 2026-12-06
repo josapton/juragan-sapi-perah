@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Stations/Kulkas.cs" id="1_kulkas"]
+[ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_001"]
+size = Vector3(1.5, 1.8, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_001"]
+size = Vector3(1.5, 1.8, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_001"]
+albedo_color = Color(0.85, 0.94, 1.0, 1)
+metallic = 0.25
+
+[sub_resource type="BoxMesh" id="HandleMesh"]
+size = Vector3(0.12, 0.5, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="HandleMat"]
+albedo_color = Color(0.3, 0.35, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_002"]
+transparency = 1
+albedo_color = Color(1.0, 0.9, 0.2, 0.5)
+
+[node name="Kulkas" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_kulkas")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_001")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_001")
+surface_material_override/0 = SubResource("Material_001")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.0, 0.72)
+mesh = SubResource("HandleMesh")
+surface_material_override/0 = SubResource("HandleMat")
+
+[node name="DairyObjectHoldPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+
+[node name="StationLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+billboard = 1
+text = "🧊 Kulkas (0/3) Lv.1"
+font_size = 32
+outline_size = 8
+
+[node name="SelectedVisual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_001")
+surface_material_override/0 = SubResource("Material_002")
+script = ExtResource("2_visual")
+_station = NodePath("..")

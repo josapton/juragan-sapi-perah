@@ -105,10 +105,14 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
         {
             var yogurtRecipe = GD.Load<ProcessingRecipeSO>("res://Resources/Recipes/FermentasiYogurtRecipe.tres");
             var kejuRecipe = GD.Load<ProcessingRecipeSO>("res://Resources/Recipes/FermentasiKejuRecipe.tres");
+            var mentegaRecipe = GD.Load<ProcessingRecipeSO>("res://Resources/Recipes/FermentasiMentegaRecipe.tres");
+            var esKrimRecipe = GD.Load<ProcessingRecipeSO>("res://Resources/Recipes/FermentasiEsKrimRecipe.tres");
 
             var recipes = new System.Collections.Generic.List<ProcessingRecipeSO>();
             if (yogurtRecipe != null) recipes.Add(yogurtRecipe);
             if (kejuRecipe != null) recipes.Add(kejuRecipe);
+            if (mentegaRecipe != null) recipes.Add(mentegaRecipe);
+            if (esKrimRecipe != null) recipes.Add(esKrimRecipe);
 
             if (recipes.Count > 0)
             {
@@ -257,12 +261,24 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
         if (_processingRecipes == null || _processingRecipes.Length <= 1) return;
         if (_currentState == State.Done || _currentState == State.Burned) return;
 
-        _selectedRecipeIndex = (_selectedRecipeIndex + 1) % _processingRecipes.Length;
-
-        if (_currentState == State.Processing)
+        if (_currentState == State.Processing && _currentRecipe != null)
         {
-            _currentRecipe = _processingRecipes[_selectedRecipeIndex];
-            _timer = 0f;
+            // Saat sedang memproses, hanya pindah ke resep lain yang input-nya sama
+            for (int i = 1; i < _processingRecipes.Length; i++)
+            {
+                int nextIdx = (_selectedRecipeIndex + i) % _processingRecipes.Length;
+                if (_processingRecipes[nextIdx].Input == _currentRecipe.Input)
+                {
+                    _selectedRecipeIndex = nextIdx;
+                    _currentRecipe = _processingRecipes[_selectedRecipeIndex];
+                    _timer = 0f;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            _selectedRecipeIndex = (_selectedRecipeIndex + 1) % _processingRecipes.Length;
         }
 
         UpdateLabel();
@@ -284,20 +300,25 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
 
     private ProcessingRecipeSO GetRecipeForInput(DairyObjectSO input)
     {
-        if (_processingRecipes == null || _processingRecipes.Length == 0) return null;
+        if (_processingRecipes == null || _processingRecipes.Length == 0 || input == null) return null;
 
-        // Prioritaskan resep yang sedang dipilih user (misal Yogurt vs Keju)
-        if (_selectedRecipeIndex >= 0 && _selectedRecipeIndex < _processingRecipes.Length)
+        if (_processingRecipes.Length > 1 && _selectedRecipeIndex >= 0 && _selectedRecipeIndex < _processingRecipes.Length)
         {
-            if (_processingRecipes[_selectedRecipeIndex].Input == input)
+            ProcessingRecipeSO selected = _processingRecipes[_selectedRecipeIndex];
+            if (selected.Input != null && selected.Input.ObjectName == input.ObjectName)
             {
-                return _processingRecipes[_selectedRecipeIndex];
+                return selected;
             }
+
+            // Input tidak cocok dengan mode yang dipilih → beri tahu pemain (jangan diam-diam buat produk lain)
+            GameManager.Instance?.ShowNotification(
+                $"⚠️ {selected.Output.ObjectName} butuh {selected.Input.ObjectName}! (Tekan F ganti mode)");
+            return null;
         }
 
         foreach (ProcessingRecipeSO recipe in _processingRecipes)
         {
-            if (recipe.Input == input)
+            if (recipe.Input != null && recipe.Input.ObjectName == input.ObjectName)
             {
                 return recipe;
             }
@@ -364,7 +385,8 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
         string modeTag = "";
         if (_processingRecipes != null && _processingRecipes.Length > 1 && _selectedRecipeIndex < _processingRecipes.Length)
         {
-            modeTag = $"\nMode: {_processingRecipes[_selectedRecipeIndex].Output.ObjectName} [F]";
+            var selected = _processingRecipes[_selectedRecipeIndex];
+            modeTag = $"\nMode: {selected.Output.ObjectName} [F]\n(Butuh: {selected.Input.ObjectName})";
         }
         string autoTag = (_canBurn && _upgradeLevel >= 3) ? " [AUTO]" : "";
         _stationLabel.Text = $"{baseName} (Lv.{_upgradeLevel}{autoTag}){modeTag}";

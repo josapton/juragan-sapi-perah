@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/DairyObjects/DairyObject.cs" id="1_dairy"]
+
+[sub_resource type="CylinderMesh" id="CupMesh"]
+top_radius = 0.14
+bottom_radius = 0.1
+height = 0.18
+
+[sub_resource type="StandardMaterial3D" id="CupMat"]
+albedo_color = Color(0.95, 0.75, 0.82, 1)
+
+[sub_resource type="SphereMesh" id="ScoopMesh"]
+radius = 0.13
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="ScoopMat"]
+albedo_color = Color(0.98, 0.96, 0.88, 1)
+
+[node name="DairyObject_EsKrim" type="Node3D"]
+script = ExtResource("1_dairy")
+
+[node name="Cup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("CupMesh")
+surface_material_override/0 = SubResource("CupMat")
+
+[node name="Scoop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("ScoopMesh")
+surface_material_override/0 = SubResource("ScoopMat")

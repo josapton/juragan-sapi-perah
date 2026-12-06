@@ -2,22 +2,23 @@
 
 **Juragan Sapi Perah** adalah game simulasi manajemen peternakan sapi perah 3D bergaya *Kitchen Chaos* yang dibangun menggunakan **Godot Engine 4.7.2 .NET (C#)**. Pemain mengelola alur produksi dairy dari memerah sapi, memproses susu, mengemas paket pesanan, menjual di kios, hingga menginvestasikan keuntungan untuk membeli mesin baru dan meng-upgrade peternakan.
 
-> **Status: Playable Prototype (Core Loop & Progression Lengkap).** Semua mekanik inti sudah berjalan dengan model 3D low-poly prosedural dan audio sintetis; aset 3D eksternal, Main Menu terpisah, dan beberapa fitur ekspansi lanjutan masih dalam daftar rencana.
+> **Status: Playable Prototype (Core Loop, Progression, & Main Menu Lengkap).** Semua mekanik inti, sistem toko/upgrade, perawatan sapi, penyimpanan kulkas, dan achievement sudah berjalan dengan model 3D low-poly prosedural dan audio sintetis; hanya aset 3D `.glb` dan audio eksternal khusus yang tersisa untuk iterasi seni lanjutan.
 
 ---
 
 ## 🎮 Fitur yang Sudah Diimplementasikan
 
 - **Kontrol & Interaksi:** Gerakan 3D top-down (`WASD` / Arrow Keys), animasi jalan, deteksi raycast station dengan highlight visual (`E` untuk interact, `F` untuk ganti mode resep).
-- **Kandang Sapi:** Memerah susu mentah dengan model sapi low-poly animasi idle. Dapat di-upgrade dari **Sapi Lokal → Sapi Holstein (+\$10 kualitas) → Sapi Simmental (+\$25 kualitas)**.
+- **Kandang Sapi:** Memerah susu mentah dengan model sapi low-poly animasi idle. Mendukung **Perawatan Sapi** (`F` untuk membersihkan kandang & menjaga kebersihan), **Leveling Sapi** (naik hingga Cow Lv.5 setiap 5x perah), upgrade breed (**Sapi Lokal → Sapi Holstein (+\$10) → Sapi Simmental (+\$25)**), serta **Mesin Perah Otomatis (`Auto-Perah Lv.4`)**.
 - **Mesin Pasteurisasi:** Mengolah *Susu Mentah → Susu Segar* dengan state machine (`Idle → Processing → Done → Burned`), progress bar 3D, label indikator status (`SIAP AMBIL!`, `Hampir Gosong!`), dan upgrade Lv.1–3 (Lv.3 memiliki fitur **Auto-Stop** anti gosong).
-- **Mesin Fermentasi:** Mengolah *Susu Mentah → Yogurt / Keju* (tekan `F` untuk mengganti target produk) dengan upgrade kecepatan Lv.1–3.
-- **Stasiun Pengemasan (`PaketDairy`):** Menggabungkan **Susu Segar + Yogurt + Keju** menjadi **Paket Deluxe** untuk memenuhi pesanan bernilai tinggi.
-- **Sistem Pesanan (`OrderManager`):** Spawn pesanan dinamis (*Susu Segar*, *Yogurt Segar*, *Keju Sapi*, *Paket Deluxe*), timer kedaluwarsa, dan bonus kecepatan (`+25%`).
-- **Toko & Progression (`ShopUI`, tombol `B`):**
+- **Mesin Fermentasi:** Mengolah *Susu Mentah → Yogurt / Keju* dan *Susu Segar → Mentega / Es Krim* (tekan `F` untuk mengganti target produk) dengan upgrade kecepatan Lv.1–3.
+- **Stasiun Pengemasan (`PaketDairy`):** Menggabungkan **Susu Segar, Yogurt, Keju, Mentega, dan Es Krim** menjadi paket pesanan bernilai tinggi.
+- **Sistem Pesanan (`OrderManager`):** Spawn pesanan dinamis (*Susu Segar*, *Yogurt Segar*, *Keju Sapi*, *Mentega Segar*, *Es Krim Susu*, *Paket Deluxe*), timer kedaluwarsa, dan bonus kecepatan (`+25%`).
+- **Toko, Achievement, & Progression (`ShopUI`, tombol `B`):**
   - 5 Tahap Peternakan (*Peternak Pemula* → *Peternak Berkembang* → *Peternak Maju* → *Juragan Sapi* → *Raja Dairy*).
-  - Beli unit mesin tambahan (**Mesin Pasteurisasi Baru** & **Mesin Fermentasi Baru**).
+  - Beli unit mesin tambahan (**Mesin Pasteurisasi Baru**, **Mesin Fermentasi Baru**, dan **Kulkas Cold Storage**).
   - Upgrade **Sepatu Boot Juragan** (kecepatan gerak pemain Lv.1–3).
+  - **Sistem Achievement** (`AchievementManager`) dengan bonus uang otomatis dan daftar pencapaian di menu Toko.
 - **Save/Load Otomatis (`SaveManager`):** Menyimpan uang, total penghasilan, tahap, mesin yang dibeli, dan level upgrade ke `user://savegame.json` (dengan opsi *Reset Progress* di Toko).
 - **UI, Pause, & Audio:** HUD uang/tahap/timer/pesanan, toast notifikasi, Menu Pause (`Esc`), layar Game Over (`R` untuk ronde baru), pagar pembatas arena, dan efek suara prosedural (`SoundManager`).
 
@@ -38,7 +39,7 @@
 3. Buka `project.godot` menggunakan **Godot .NET**.
 4. Klik **Build (`Ctrl+Shift+B`)** lalu tekan **Play (`F5`)**.
 
-Scene utama: `Scenes/Main/GameScene.tscn`.
+Scene utama: `Scenes/Main/MainMenu.tscn`.
 
 ---
 
@@ -48,7 +49,7 @@ Scene utama: `Scenes/Main/GameScene.tscn`.
 |---|---|
 | Bergerak | `W` `A` `S` `D` atau Arrow Keys |
 | Interact (Ambil / Taruh / Proses / Jual) | `E` |
-| Ganti Mode Resep Fermentasi (Yogurt ↔ Keju) | `F` |
+| Rawat Sapi (di Kandang) / Ganti Mode Fermentasi | `F` |
 | Buka / Tutup Toko Upgrade | `B` |
 | Pause / Jeda Game | `Esc` |
 | Mulai Ronde Baru (saat Game Over) | `R` |
@@ -71,8 +72,10 @@ project.godot Konfigurasi proyek Godot & input mapping
 
 Fitur dari [game-design-document.md](./game-design-document.md) yang disiapkan untuk iterasi berikutnya:
 
-- [ ] Sistem perawatan sapi (beri makan, bersihkan kandang, mandikan) & leveling per sapi
-- [ ] Kulkas / Cold Storage & mesin pemerahan otomatis
-- [ ] Produk lanjutan (Mentega, Es Krim) & Main Menu terpisah
-- [ ] Sistem Achievement dengan reward
+- [x] Sistem perawatan sapi (bersihkan kandang) & leveling per sapi
+- [x] Produk lanjutan (Mentega & Es Krim)
+- [x] Sistem Achievement dengan reward
+- [x] Kulkas / Cold Storage (simpan produk sementara, dapat dibeli & di-upgrade di Toko)
+- [x] Main Menu terpisah (`Scenes/Main/MainMenu.tscn`)
+- [x] Mesin pemerahan otomatis (`Auto-Perah Lv.4` di Kandang Sapi)
 - [ ] Penggantian model placeholder dengan aset 3D `.glb` dan audio `.wav`/`.ogg` khusus
