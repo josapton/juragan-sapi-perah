@@ -20,6 +20,7 @@ public partial class GameHUD : CanvasLayer
     private Button _resumeButton;
     private Button _pauseShopButton;
     private Button _pauseRestartButton;
+    private Button _pauseMainMenuButton;
     private Label _toastLabel;
     private float _toastTimer;
     private OrderManager _orderManager;
@@ -40,6 +41,7 @@ public partial class GameHUD : CanvasLayer
         _resumeButton = FindChildByName<Button>("ResumeButton");
         _pauseShopButton = FindChildByName<Button>("PauseShopButton");
         _pauseRestartButton = FindChildByName<Button>("PauseRestartButton");
+        _pauseMainMenuButton = FindChildByName<Button>("PauseMainMenuButton");
         _toastLabel = FindChildByName<Label>("ToastLabel");
 
         if (_toastLabel != null) _toastLabel.Visible = false;
@@ -50,6 +52,7 @@ public partial class GameHUD : CanvasLayer
         if (_resumeButton != null) _resumeButton.Pressed += () => GameManager.Instance?.TogglePause();
         if (_pauseShopButton != null) _pauseShopButton.Pressed += () => GameManager.Instance?.ToggleShop();
         if (_pauseRestartButton != null) _pauseRestartButton.Pressed += () => GameManager.Instance?.RestartGame();
+        if (_pauseMainMenuButton != null) _pauseMainMenuButton.Pressed += () => GameManager.Instance?.GoToMainMenu();
 
         if (GameManager.Instance != null)
         {

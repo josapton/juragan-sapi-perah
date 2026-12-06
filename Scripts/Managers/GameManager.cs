@@ -81,6 +81,7 @@ public partial class GameManager : Node
         _totalEarnings = data.TotalEarnings;
         _currentStage = Mathf.Clamp(data.CurrentStage, 1, 5);
         _successfulDeliveries = data.SuccessfulDeliveries;
+        AchievementManager.LoadUnlocked(data.UnlockedAchievements);
 
         if (Player.Instance != null)
         {
@@ -92,9 +93,10 @@ public partial class GameManager : Node
         {
             foreach (Node child in stationsNode.GetChildren())
             {
-                if (child is StasiunPemrosesan sp && data.UnlockedStations != null && data.UnlockedStations.Contains(child.Name))
+                if (data.UnlockedStations != null && data.UnlockedStations.Contains(child.Name))
                 {
-                    sp.UnlockStation();
+                    if (child is StasiunPemrosesan sp) sp.UnlockStation();
+                    else if (child is Kulkas kulkas) kulkas.UnlockStation();
                 }
                 if (child is IUpgradeable upgradeable && data.StationLevels.TryGetValue(child.Name, out int lvl))
                 {
@@ -224,9 +226,18 @@ public partial class GameManager : Node
         ChangeState(GameState.WaitingToStart);
     }
 
+    public void GoToMainMenu()
+    {
+        SaveManager.SaveGame(GetTree());
+        _gamePlayingTimer = _gamePlayingTimerMax;
+        ChangeState(GameState.WaitingToStart);
+        GetTree().ChangeSceneToFile("res://Scenes/Main/MainMenu.tscn");
+    }
+
     public void ResetProgress()
     {
         SaveManager.DeleteSave();
+        AchievementManager.Reset();
         _money = 0;
         _totalEarnings = 0;
         _currentStage = 1;
@@ -267,6 +278,11 @@ public partial class GameManager : Node
     public void DeliverySuccess()
     {
         _successfulDeliveries++;
+        AchievementManager.TryUnlock("first_delivery");
+        if (_successfulDeliveries >= 10)
+        {
+            AchievementManager.TryUnlock("deliveries_10");
+        }
     }
 
     public bool IsGamePlaying() => _currentState == GameState.GamePlaying;
@@ -305,6 +321,10 @@ public partial class GameManager : Node
             _currentStage = newStage;
             EmitSignal(SignalName.OnStageChanged, _currentStage);
             ShowNotification($"🏆 NAIK TAHAP {newStage}: {GetStageName()}!");
+            if (newStage >= 5)
+            {
+                AchievementManager.TryUnlock("stage_5");
+            }
             GD.Print($"[GameManager] 🏆 Naik Tahap {newStage}: {GetStageName()}!");
         }
     }

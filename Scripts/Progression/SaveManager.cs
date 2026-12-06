@@ -18,6 +18,7 @@ public static class SaveManager
         public int PlayerSpeedLevel { get; set; } = 1;
         public Dictionary<string, int> StationLevels { get; set; } = new();
         public List<string> UnlockedStations { get; set; } = new();
+        public List<string> UnlockedAchievements { get; set; } = new();
     }
 
     public static void SaveGame(SceneTree tree)
@@ -30,7 +31,8 @@ public static class SaveManager
             TotalEarnings = GameManager.Instance.TotalEarnings,
             CurrentStage = GameManager.Instance.CurrentStage,
             SuccessfulDeliveries = GameManager.Instance.SuccessfulDeliveries,
-            PlayerSpeedLevel = Player.Instance?.UpgradeLevel ?? 1
+            PlayerSpeedLevel = Player.Instance?.UpgradeLevel ?? 1,
+            UnlockedAchievements = new List<string>(AchievementManager.UnlockedIds)
         };
 
         Node stationsNode = tree.Root.GetNodeOrNull("GameScene/Stations");
@@ -43,6 +45,10 @@ public static class SaveManager
                     data.StationLevels[child.Name] = upgradeable.UpgradeLevel;
                 }
                 if (child is StasiunPemrosesan sp && sp.IsPurchased)
+                {
+                    data.UnlockedStations.Add(child.Name);
+                }
+                else if (child is Kulkas kulkas && kulkas.IsPurchased)
                 {
                     data.UnlockedStations.Add(child.Name);
                 }

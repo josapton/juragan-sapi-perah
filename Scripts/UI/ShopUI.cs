@@ -136,7 +136,8 @@ public partial class ShopUI : CanvasLayer
             else
             {
                 int cost = item.GetUpgradeCost();
-                bool isNewPurchase = item is StasiunPemrosesan sp && !sp.IsPurchased;
+                bool isNewPurchase = (item is StasiunPemrosesan sp && !sp.IsPurchased)
+                    || (item is Kulkas k && !k.IsPurchased);
                 buyButton.Text = isNewPurchase ? $"Beli (${cost})" : $"Upgrade (${cost})";
                 buyButton.Disabled = currentMoney < cost;
                 IUpgradeable target = item;
@@ -144,6 +145,7 @@ public partial class ShopUI : CanvasLayer
                 {
                     if (target.TryUpgrade())
                     {
+                        AchievementManager.TryUnlock("upgrade_first");
                         RefreshShop();
                     }
                 };
@@ -152,6 +154,24 @@ public partial class ShopUI : CanvasLayer
             row.AddChild(infoBox);
             row.AddChild(buyButton);
             _itemsContainer.AddChild(row);
+        }
+
+        // Tampilkan daftar Achievement di bawah item toko
+        var achHeader = new Label();
+        achHeader.Text = "\n🏆 Pencapaian (Achievements)";
+        achHeader.AddThemeFontSizeOverride("font_size", 22);
+        _itemsContainer.AddChild(achHeader);
+
+        foreach (var ach in AchievementManager.AllAchievements)
+        {
+            bool unlocked = AchievementManager.IsUnlocked(ach.Id);
+            var achLabel = new Label();
+            achLabel.Text = unlocked
+                ? $"✅ {ach.Title} — {ach.Description} (Hadiah: +${ach.Reward})"
+                : $"🔒 {ach.Title} — {ach.Description} (Hadiah: +${ach.Reward})";
+            achLabel.AddThemeFontSizeOverride("font_size", 15);
+            achLabel.Modulate = unlocked ? new Color(0.55f, 1f, 0.6f) : new Color(0.7f, 0.7f, 0.7f);
+            _itemsContainer.AddChild(achLabel);
         }
     }
 
