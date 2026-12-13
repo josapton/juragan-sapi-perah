@@ -2,15 +2,13 @@
 
 [ext_resource type="Script" path="res://Scripts/Stations/StasiunPengemasan.cs" id="1_station"]
 [ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Stations/stasiun_pengemasan.glb" id="3_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_001"]
 size = Vector3(1.5, 1.0, 1.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_001"]
-size = Vector3(1.5, 1.0, 1.5)
-
-[sub_resource type="StandardMaterial3D" id="Material_001"]
-albedo_color = Color(0.82, 0.68, 0.45, 1)
+size = Vector3(1.54, 0.98, 1.54)
 
 [sub_resource type="StandardMaterial3D" id="Material_002"]
 transparency = 1
@@ -25,23 +23,20 @@ script = ExtResource("1_station")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_001")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_001")
-surface_material_override/0 = SubResource("Material_001")
+[node name="Model" parent="." instance=ExtResource("3_model")]
 
 [node name="DairyObjectHoldPoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
 
 [node name="CountLabel" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 billboard = 1
 text = "📦 Kemasan (2/4)"
 font_size = 32
 outline_size = 8
 
 [node name="SelectedVisual" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
 mesh = SubResource("BoxMesh_001")
 surface_material_override/0 = SubResource("Material_002")
 script = ExtResource("2_visual")

@@ -2,7 +2,7 @@
 
 **Juragan Sapi Perah** adalah game simulasi manajemen peternakan sapi perah 3D bergaya *Kitchen Chaos* yang dibangun menggunakan **Godot Engine 4.7.2 .NET (C#)**. Pemain mengelola alur produksi dairy dari memerah sapi, memproses susu, mengemas paket pesanan, menjual di kios, hingga menginvestasikan keuntungan untuk membeli mesin baru dan meng-upgrade peternakan.
 
-> **Status: Playable Prototype (Core Loop, Progression, & Main Menu Lengkap).** Semua mekanik inti, sistem toko/upgrade, perawatan sapi, penyimpanan kulkas, dan achievement sudah berjalan dengan model 3D low-poly prosedural dan audio sintetis; hanya aset 3D `.glb` dan audio eksternal khusus yang tersisa untuk iterasi seni lanjutan.
+> **Status: Playable Prototype (Core Loop, Progression, Main Menu, & Aset 3D `.glb` Lengkap).** Semua mekanik inti, sistem toko/upgrade, perawatan sapi, penyimpanan kulkas, achievement, dan model 3D low-poly `.glb` (dibuat dengan Sculta) sudah terpasang; hanya audio `.wav`/`.ogg` khusus yang tersisa jika ingin mengganti efek suara prosedural.
 
 ---
 
@@ -78,4 +78,5 @@ Fitur dari [game-design-document.md](./game-design-document.md) yang disiapkan u
 - [x] Kulkas / Cold Storage (simpan produk sementara, dapat dibeli & di-upgrade di Toko)
 - [x] Main Menu terpisah (`Scenes/Main/MainMenu.tscn`)
 - [x] Mesin pemerahan otomatis (`Auto-Perah Lv.4` di Kandang Sapi)
-- [ ] Penggantian model placeholder dengan aset 3D `.glb` dan audio `.wav`/`.ogg` khusus
+- [x] Penggantian model placeholder dengan aset 3D `.glb` (dibuat via Sculta)
+- [ ] Penggantian audio sintetis dengan file audio `.wav`/`.ogg` khusus (opsional)

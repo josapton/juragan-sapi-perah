@@ -46,7 +46,7 @@ public partial class KandangSapi : BaseStation, IUpgradeable
         if (_cowVisual != null)
         {
             _cowAnimTimer += (float)delta * 2.2f;
-            _cowVisual.Position = new Vector3(0, 1.02f + Mathf.Sin(_cowAnimTimer) * 0.03f, 0);
+            _cowVisual.Position = new Vector3(0, 0.70f + Mathf.Sin(_cowAnimTimer) * 0.025f, 0);
         }
 
         // Lv.4: Mesin Perah Otomatis — otomatis menghasilkan Susu Mentah di hold point setiap 5 detik
