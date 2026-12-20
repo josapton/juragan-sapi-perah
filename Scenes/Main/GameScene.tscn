@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://Scenes/Stations/MejaKerja.tscn" id="2_meja"]
@@ -13,6 +13,11 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI/ShopUI.tscn" id="11_shop"]
 [ext_resource type="Script" path="res://Scripts/Managers/GameManager.cs" id="12_gamemgr"]
 [ext_resource type="PackedScene" path="res://Scenes/Stations/Kulkas.tscn" id="13_kulkas"]
+[ext_resource type="Theme" path="res://Resources/UI/GameTheme.tres" id="14_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/coin.svg" id="15_coin"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="16_trophy"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/shop.svg" id="17_shop"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/clock.svg" id="18_clock"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_001"]
 sky_top_color = Color(0.4, 0.7, 1.0, 1)
@@ -70,6 +75,22 @@ size = Vector3(0.3, 0.8, 20)
 
 [sub_resource type="StandardMaterial3D" id="FenceMat"]
 albedo_color = Color(0.52, 0.34, 0.18, 1)
+
+[sub_resource type="StyleBoxFlat" id="ShopBadgeStyle"]
+bg_color = Color(0.92, 0.22, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.96, 0.85, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 9.0
+content_margin_top = 2.0
+content_margin_right = 9.0
+content_margin_bottom = 2.0
 
 [node name="GameScene" type="Node3D"]
 
@@ -204,10 +225,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("14_theme")
 theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 15
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_bottom = 16
 
 [node name="Layout" type="VBoxContainer" parent="HUD/MarginContainer"]
 layout_mode = 2
@@ -216,64 +238,141 @@ theme_override_constants/separation = 12
 
 [node name="TopBar" type="HBoxContainer" parent="HUD/MarginContainer/Layout"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 12
 
-[node name="MoneyLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar"]
+[node name="MoneyPill" type="PanelContainer" parent="HUD/MarginContainer/Layout/TopBar"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "💰 $0"
 
-[node name="StageLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar"]
+[node name="MoneyRow" type="HBoxContainer" parent="HUD/MarginContainer/Layout/TopBar/MoneyPill"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "🏆 Tahap 1: Peternak Pemula"
+theme_override_constants/separation = 8
+
+[node name="CoinIcon" type="TextureRect" parent="HUD/MarginContainer/Layout/TopBar/MoneyPill/MoneyRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("15_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar/MoneyPill/MoneyRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.48, 1)
+theme_override_font_sizes/font_size = 26
+text = "$0"
+
+[node name="StagePill" type="PanelContainer" parent="HUD/MarginContainer/Layout/TopBar"]
+layout_mode = 2
+
+[node name="StageRow" type="HBoxContainer" parent="HUD/MarginContainer/Layout/TopBar/StagePill"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TrophyIcon" type="TextureRect" parent="HUD/MarginContainer/Layout/TopBar/StagePill/StageRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("16_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StageLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar/StagePill/StageRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.62, 1)
+theme_override_font_sizes/font_size = 20
+text = "Tahap 1: Peternak Pemula"
 
 [node name="Spacer" type="Control" parent="HUD/MarginContainer/Layout/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 
-[node name="ShopButton" type="Button" parent="HUD/MarginContainer/Layout/TopBar"]
+[node name="ShopButtonWrap" type="HBoxContainer" parent="HUD/MarginContainer/Layout/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = -14
+
+[node name="ShopButton" type="Button" parent="HUD/MarginContainer/Layout/TopBar/ShopButtonWrap"]
 layout_mode = 2
 focus_mode = 0
-theme_override_font_sizes/font_size = 18
-text = "🛒 Toko [B]"
+theme_override_font_sizes/font_size = 20
+text = "Toko [B]"
+icon = ExtResource("17_shop")
+expand_icon = true
 
-[node name="TimerLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "⏱ 03:00"
-horizontal_alignment = 2
-
-[node name="OrdersPanel" type="PanelContainer" parent="HUD/MarginContainer/Layout"]
-layout_mode = 2
-size_flags_horizontal = 8
-
-[node name="OrdersLabel" type="Label" parent="HUD/MarginContainer/Layout/OrdersPanel"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "📋 Pesanan: (menunggu...)"
-
-[node name="ToastLabel" type="Label" parent="HUD/MarginContainer/Layout"]
+[node name="ShopBadge" type="PanelContainer" parent="HUD/MarginContainer/Layout/TopBar/ShopButtonWrap"]
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 30
-text = "✅ +$200! Paket Deluxe"
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ShopBadgeStyle")
+
+[node name="ShopBadgeLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar/ShopButtonWrap/ShopBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
 horizontal_alignment = 1
 
-[node name="SpacerBottom" type="Control" parent="HUD/MarginContainer/Layout"]
+[node name="TimerPill" type="PanelContainer" parent="HUD/MarginContainer/Layout/TopBar"]
+layout_mode = 2
+
+[node name="TimerRow" type="HBoxContainer" parent="HUD/MarginContainer/Layout/TopBar/TimerPill"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ClockIcon" type="TextureRect" parent="HUD/MarginContainer/Layout/TopBar/TimerPill/TimerRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("18_clock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimerLabel" type="Label" parent="HUD/MarginContainer/Layout/TopBar/TimerPill/TimerRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "03:00"
+horizontal_alignment = 2
+
+[node name="MiddleRow" type="HBoxContainer" parent="HUD/MarginContainer/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="StatusLabel" type="Label" parent="HUD/MarginContainer/Layout"]
+[node name="LeftSpacer" type="Control" parent="HUD/MarginContainer/Layout/MiddleRow"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 26
-text = "Tekan E untuk mulai!"
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="OrdersList" type="VBoxContainer" parent="HUD/MarginContainer/Layout/MiddleRow"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ToastPill" type="PanelContainer" parent="HUD/MarginContainer/Layout"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="ToastLabel" type="Label" parent="HUD/MarginContainer/Layout/ToastPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+text = "✅ +$200! Paket Deluxe"
+horizontal_alignment = 1
+
+[node name="StatusPill" type="PanelContainer" parent="HUD/MarginContainer/Layout"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="HUD/MarginContainer/Layout/StatusPill"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tekan [E] untuk mulai!"
 horizontal_alignment = 1
 
 [node name="GameOverOverlay" type="ColorRect" parent="HUD"]
@@ -283,7 +382,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6)
+theme = ExtResource("14_theme")
+color = Color(0, 0, 0, 0.62)
 
 [node name="CenterContainer" type="CenterContainer" parent="HUD/GameOverOverlay"]
 layout_mode = 1
@@ -294,7 +394,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="HUD/GameOverOverlay/CenterContainer"]
-custom_minimum_size = Vector2(520, 320)
+custom_minimum_size = Vector2(540, 340)
 layout_mode = 2
 theme_override_styles/panel = SubResource("GameOverPanelStyle")
 
@@ -304,6 +404,7 @@ theme_override_constants/separation = 18
 
 [node name="TitleLabel" type="Label" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
 theme_override_font_sizes/font_size = 32
 text = "⏰ WAKTU RONDE HABIS!"
 horizontal_alignment = 1
@@ -326,14 +427,14 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="GameOverShopButton" type="Button" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer/Buttons"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "🛒 Toko Upgrade [B]"
 
 [node name="RestartButton" type="Button" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer/Buttons"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
@@ -346,7 +447,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.55)
+theme = ExtResource("14_theme")
+color = Color(0, 0, 0, 0.58)
 
 [node name="CenterContainer" type="CenterContainer" parent="HUD/PauseOverlay"]
 layout_mode = 1
@@ -357,16 +459,17 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="HUD/PauseOverlay/CenterContainer"]
-custom_minimum_size = Vector2(420, 280)
+custom_minimum_size = Vector2(440, 320)
 layout_mode = 2
 theme_override_styles/panel = SubResource("GameOverPanelStyle")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUD/PauseOverlay/CenterContainer/PanelContainer"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="TitleLabel" type="Label" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
 theme_override_font_sizes/font_size = 30
 text = "⏸️ GAME DIJEDA"
 horizontal_alignment = 1
@@ -375,25 +478,25 @@ horizontal_alignment = 1
 layout_mode = 2
 
 [node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 46)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "▶️ Lanjutkan [Esc]"
 
 [node name="PauseShopButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 46)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "🛒 Toko Upgrade [B]"
 
 [node name="PauseRestartButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 46)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "🔄 Mulai Ronde Baru"
 
 [node name="PauseMainMenuButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 46)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "🏠 Kembali ke Main Menu"

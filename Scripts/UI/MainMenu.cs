@@ -1,29 +1,58 @@
 using Godot;
 
 /// <summary>
-/// MainMenu — layar pembuka game Juragan Sapi Perah.
+/// MainMenu — layar pembuka 3D live diorama Juragan Sapi Perah dengan animasi kamera lembut.
 /// </summary>
 public partial class MainMenu : Control
 {
     private const string GameScenePath = "res://Scenes/Main/GameScene.tscn";
 
+    private Label _saveMoneyLabel;
     private Label _saveInfoLabel;
+    private Control _savePill;
     private Button _playButton;
     private Button _newGameButton;
     private Button _quitButton;
+    private Node3D _cameraPivot;
+    private Node3D _cow;
+    private float _animTime;
 
     public override void _Ready()
     {
+        _savePill = FindChild("SavePill", true, false) as Control;
+        _saveMoneyLabel = FindChild("SaveMoneyLabel", true, false) as Label;
         _saveInfoLabel = FindChild("SaveInfoLabel", true, false) as Label;
         _playButton = FindChild("PlayButton", true, false) as Button;
         _newGameButton = FindChild("NewGameButton", true, false) as Button;
         _quitButton = FindChild("QuitButton", true, false) as Button;
+        _cameraPivot = GetNodeOrNull<Node3D>("FarmBackdrop/CameraPivot");
+        _cow = GetNodeOrNull<Node3D>("FarmBackdrop/HeroFarm/Cow");
 
         if (_playButton != null) _playButton.Pressed += OnPlayPressed;
         if (_newGameButton != null) _newGameButton.Pressed += OnNewGamePressed;
         if (_quitButton != null) _quitButton.Pressed += OnQuitPressed;
 
         RefreshSaveInfo();
+        _playButton?.GrabFocus();
+    }
+
+    public override void _Process(double delta)
+    {
+        _animTime += (float)delta;
+
+        // Kamera diorama bergoyang/orbit lembut di atas peternakan
+        if (_cameraPivot != null)
+        {
+            _cameraPivot.RotationDegrees = new Vector3(0f, Mathf.Sin(_animTime * 0.25f) * 14f, 0f);
+        }
+
+        // Sapi bernapas lembut di latar belakang
+        if (_cow != null)
+        {
+            Vector3 p = _cow.Position;
+            p.Y = 0.7f + Mathf.Sin(_animTime * 2.2f) * 0.025f;
+            _cow.Position = p;
+        }
     }
 
     private void RefreshSaveInfo()
@@ -31,22 +60,16 @@ public partial class MainMenu : Control
         var data = SaveManager.LoadGame();
         if (data != null)
         {
-            if (_saveInfoLabel != null)
-            {
-                _saveInfoLabel.Text = $"💾 Progress Tersimpan: 💰 ${data.Money} | 🏆 Tahap {data.CurrentStage} | 📦 {data.SuccessfulDeliveries} Pengiriman";
-                _saveInfoLabel.Visible = true;
-            }
-            if (_playButton != null) _playButton.Text = "▶️ Lanjutkan Peternakan";
+            if (_savePill != null) _savePill.Visible = true;
+            if (_saveMoneyLabel != null) _saveMoneyLabel.Text = $"${data.Money}";
+            if (_saveInfoLabel != null) _saveInfoLabel.Text = $"Tahap {data.CurrentStage}  •  {data.SuccessfulDeliveries} Kiriman";
+            if (_playButton != null) _playButton.Text = "Lanjutkan Peternakan";
             if (_newGameButton != null) _newGameButton.Visible = true;
         }
         else
         {
-            if (_saveInfoLabel != null)
-            {
-                _saveInfoLabel.Text = "🌱 Mulai peternakan sapi perah pertamamu!";
-                _saveInfoLabel.Visible = true;
-            }
-            if (_playButton != null) _playButton.Text = "▶️ Mulai Bermain";
+            if (_savePill != null) _savePill.Visible = false;
+            if (_playButton != null) _playButton.Text = "Mulai Bermain";
             if (_newGameButton != null) _newGameButton.Visible = false;
         }
     }

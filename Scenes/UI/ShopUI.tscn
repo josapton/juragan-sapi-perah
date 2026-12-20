@@ -1,22 +1,23 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://Scripts/UI/ShopUI.cs" id="1_shop"]
+[ext_resource type="Theme" path="res://Resources/UI/GameTheme.tres" id="2_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Panel"]
-bg_color = Color(0.12, 0.14, 0.18, 0.95)
+bg_color = Color(0.11, 0.14, 0.15, 0.96)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.95, 0.78, 0.3, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-content_margin_left = 28.0
-content_margin_top = 24.0
-content_margin_right = 28.0
-content_margin_bottom = 24.0
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 32.0
+content_margin_top = 26.0
+content_margin_right = 32.0
+content_margin_bottom = 26.0
 
 [node name="ShopUI" type="CanvasLayer"]
 layer = 10
@@ -28,7 +29,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.55)
+theme = ExtResource("2_theme")
+color = Color(0, 0, 0, 0.62)
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 anchors_preset = 15
@@ -36,9 +38,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 
 [node name="ShopPanel" type="PanelContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(720, 480)
+custom_minimum_size = Vector2(820, 560)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_Panel")
 
@@ -48,17 +51,20 @@ theme_override_constants/separation = 16
 
 [node name="Header" type="HBoxContainer" parent="CenterContainer/ShopPanel/VBoxContainer"]
 layout_mode = 2
+theme_override_constants/separation = 16
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/ShopPanel/VBoxContainer/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 30
 text = "🛒 Toko & Upgrade Peternakan"
 
 [node name="ShopMoneyLabel" type="Label" parent="CenterContainer/ShopPanel/VBoxContainer/Header"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "💰 Uang: $0"
+theme_override_colors/font_color = Color(0.65, 0.98, 0.72, 1)
+theme_override_font_sizes/font_size = 26
+text = "💰 $0"
 
 [node name="ShopStageLabel" type="Label" parent="CenterContainer/ShopPanel/VBoxContainer"]
 layout_mode = 2
@@ -71,28 +77,29 @@ layout_mode = 2
 [node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/ShopPanel/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
 [node name="ItemsContainer" type="VBoxContainer" parent="CenterContainer/ShopPanel/VBoxContainer/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
 
 [node name="HSeparator2" type="HSeparator" parent="CenterContainer/ShopPanel/VBoxContainer"]
 layout_mode = 2
 
 [node name="FooterButtons" type="HBoxContainer" parent="CenterContainer/ShopPanel/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 
 [node name="ResetSaveButton" type="Button" parent="CenterContainer/ShopPanel/VBoxContainer/FooterButtons"]
-custom_minimum_size = Vector2(180, 44)
+custom_minimum_size = Vector2(210, 48)
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 18
 text = "🗑️ Reset Progress"
 
 [node name="CloseButton" type="Button" parent="CenterContainer/ShopPanel/VBoxContainer/FooterButtons"]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
-text = "Tutup Toko [B]"
+theme_override_font_sizes/font_size = 20
+text = "Tutup Toko [B / Esc]"
