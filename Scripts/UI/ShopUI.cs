@@ -2,11 +2,12 @@ using Godot;
 using System.Collections.Generic;
 
 /// <summary>
-/// ShopUI — UI Toko Upgrade untuk membeli upgrade mesin, breed sapi, dan sepatu boot player.
-/// Dibuka/tutup dengan tombol B atau tombol Toko di HUD.
+/// ShopUI — UI Toko Upgrade dengan kartu depth shadow, highlight item yang mampu dibeli,
+/// daftar pencapaian, navigasi keyboard/gamepad, dan animasi pop-in halus.
 /// </summary>
 public partial class ShopUI : CanvasLayer
 {
+    private Control _dimBackground;
     private PanelContainer _shopPanel;
     private Label _shopMoneyLabel;
     private Label _shopStageLabel;
@@ -14,16 +15,29 @@ public partial class ShopUI : CanvasLayer
     private Button _closeButton;
     private Button _resetSaveButton;
 
+    private StyleBoxFlat _rowAffordableStyle;
+    private StyleBoxFlat _rowCardStyle;
+    private StyleBoxFlat _rowMaxStyle;
+    private StyleBoxFlat _achUnlockedStyle;
+    private StyleBoxFlat _achLockedStyle;
+
     private readonly List<IUpgradeable> _upgradeables = new();
 
     public override void _Ready()
     {
+        _dimBackground = GetNodeOrNull<Control>("DimBackground");
         _shopPanel = GetNodeOrNull<PanelContainer>("CenterContainer/ShopPanel");
         _shopMoneyLabel = FindChild("ShopMoneyLabel", true, false) as Label;
         _shopStageLabel = FindChild("ShopStageLabel", true, false) as Label;
         _itemsContainer = FindChild("ItemsContainer", true, false) as VBoxContainer;
         _closeButton = FindChild("CloseButton", true, false) as Button;
         _resetSaveButton = FindChild("ResetSaveButton", true, false) as Button;
+
+        _rowAffordableStyle = MakeCardStyle(new Color(0.14f, 0.25f, 0.17f, 0.95f), new Color(0.95f, 0.8f, 0.28f, 0.95f));
+        _rowCardStyle = MakeCardStyle(new Color(0.15f, 0.18f, 0.2f, 0.92f), new Color(0.32f, 0.4f, 0.36f, 0.72f));
+        _rowMaxStyle = MakeCardStyle(new Color(0.13f, 0.16f, 0.15f, 0.78f), new Color(0.36f, 0.56f, 0.4f, 0.55f));
+        _achUnlockedStyle = MakeCardStyle(new Color(0.14f, 0.27f, 0.17f, 0.92f), new Color(0.45f, 0.85f, 0.5f, 0.85f));
+        _achLockedStyle = MakeCardStyle(new Color(0.14f, 0.16f, 0.18f, 0.85f), new Color(0.32f, 0.35f, 0.38f, 0.65f));
 
         if (_closeButton != null)
         {
@@ -32,20 +46,76 @@ public partial class ShopUI : CanvasLayer
 
         if (_resetSaveButton != null)
         {
-            _resetSaveButton.Pressed += () =>
-            {
-                Visible = false;
-                GameManager.Instance?.ResetProgress();
-            };
+            _resetSaveButton.Pressed += OnResetPressed;
         }
 
         if (GameManager.Instance != null)
         {
             GameManager.Instance.OnStateChanged += OnGameStateChanged;
-            GameManager.Instance.OnMoneyChanged += _ => RefreshShop();
+            GameManager.Instance.OnMoneyChanged += OnMoneyChanged;
         }
 
         Visible = false;
+    }
+
+    private static StyleBoxFlat MakeCardStyle(Color bg, Color border)
+    {
+        return new StyleBoxFlat
+        {
+            BgColor = bg,
+            BorderColor = border,
+            BorderWidthLeft = 2,
+            BorderWidthTop = 2,
+            BorderWidthRight = 2,
+            BorderWidthBottom = 3,
+            CornerRadiusTopLeft = 12,
+            CornerRadiusTopRight = 12,
+            CornerRadiusBottomRight = 12,
+            CornerRadiusBottomLeft = 12,
+            ContentMarginLeft = 18,
+            ContentMarginTop = 12,
+            ContentMarginRight = 18,
+            ContentMarginBottom = 12,
+            ShadowColor = new Color(0f, 0f, 0f, 0.28f),
+            ShadowSize = 4,
+            ShadowOffset = new Vector2(0f, 2f)
+        };
+    }
+
+    private void PlayOpenAnimation()
+    {
+        if (_shopPanel == null) return;
+
+        _shopPanel.PivotOffset = _shopPanel.Size * 0.5f;
+        _shopPanel.Scale = new Vector2(0.92f, 0.92f);
+        _shopPanel.Modulate = new Color(1f, 1f, 1f, 0f);
+
+        var tween = CreateTween();
+        tween.SetParallel(true);
+        tween.TweenProperty(_shopPanel, "scale", Vector2.One, 0.22f)
+            .SetTrans(Tween.TransitionType.Back)
+            .SetEase(Tween.EaseType.Out);
+        tween.TweenProperty(_shopPanel, "modulate:a", 1f, 0.16f);
+
+        if (_dimBackground != null)
+        {
+            _dimBackground.Modulate = new Color(1f, 1f, 1f, 0f);
+            tween.TweenProperty(_dimBackground, "modulate:a", 1f, 0.16f);
+        }
+    }
+
+    private void OnMoneyChanged(int _)
+    {
+        if (Visible)
+        {
+            RefreshShop(preserveFocus: false);
+        }
+    }
+
+    private void OnResetPressed()
+    {
+        Visible = false;
+        GameManager.Instance?.ResetProgress();
     }
 
     private void OnGameStateChanged(int newState)
@@ -56,7 +126,9 @@ public partial class ShopUI : CanvasLayer
         if (Visible)
         {
             DiscoverUpgradeables();
-            RefreshShop();
+            RefreshShop(preserveFocus: false);
+            PlayOpenAnimation();
+            _closeButton?.CallDeferred(Control.MethodName.GrabFocus);
         }
     }
 
@@ -82,13 +154,13 @@ public partial class ShopUI : CanvasLayer
         }
     }
 
-    private void RefreshShop()
+    private void RefreshShop(bool preserveFocus)
     {
         if (!Visible || _itemsContainer == null) return;
 
         if (_shopMoneyLabel != null)
         {
-            _shopMoneyLabel.Text = $"💰 Uang: ${GameManager.Instance?.Money ?? 0}";
+            _shopMoneyLabel.Text = $"💰 ${GameManager.Instance?.Money ?? 0}";
         }
 
         if (_shopStageLabel != null)
@@ -98,7 +170,6 @@ public partial class ShopUI : CanvasLayer
             _shopStageLabel.Text = $"🏆 Tahap {stage}: {stageName}";
         }
 
-        // Bersihkan daftar lama
         foreach (Node child in _itemsContainer.GetChildren())
         {
             child.QueueFree();
@@ -108,70 +179,98 @@ public partial class ShopUI : CanvasLayer
 
         foreach (IUpgradeable item in _upgradeables)
         {
+            bool isMax = item.IsMaxLevel();
+            int cost = isMax ? 0 : item.GetUpgradeCost();
+            bool affordable = !isMax && currentMoney >= cost;
+
+            var card = new PanelContainer();
+            card.AddThemeStyleboxOverride("panel",
+                isMax ? _rowMaxStyle : (affordable ? _rowAffordableStyle : _rowCardStyle));
+
             var row = new HBoxContainer();
-            row.AddThemeConstantOverride("separation", 16);
+            row.AddThemeConstantOverride("separation", 18);
 
             var infoBox = new VBoxContainer();
             infoBox.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            infoBox.AddThemeConstantOverride("separation", 4);
 
             var titleLabel = new Label();
-            titleLabel.Text = item.GetUpgradeTitle();
+            titleLabel.Text = affordable ? $"✨ {item.GetUpgradeTitle()}" : item.GetUpgradeTitle();
             titleLabel.AddThemeFontSizeOverride("font_size", 20);
+            if (affordable)
+            {
+                titleLabel.AddThemeColorOverride("font_color", new Color(1f, 0.94f, 0.55f));
+            }
 
             var descLabel = new Label();
             descLabel.Text = item.GetUpgradeDescription();
-            descLabel.AddThemeFontSizeOverride("font_size", 14);
-            descLabel.Modulate = new Color(0.85f, 0.85f, 0.85f);
+            descLabel.AddThemeFontSizeOverride("font_size", 18);
+            descLabel.Modulate = new Color(0.84f, 0.88f, 0.84f);
+            descLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
 
             infoBox.AddChild(titleLabel);
             infoBox.AddChild(descLabel);
 
             var buyButton = new Button();
-            buyButton.CustomMinimumSize = new Vector2(150, 44);
-            if (item.IsMaxLevel())
+            buyButton.CustomMinimumSize = new Vector2(185, 48);
+            buyButton.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+            if (isMax)
             {
-                buyButton.Text = "MAX";
+                buyButton.Text = "✅ MAX";
                 buyButton.Disabled = true;
             }
             else
             {
-                int cost = item.GetUpgradeCost();
                 bool isNewPurchase = (item is StasiunPemrosesan sp && !sp.IsPurchased)
                     || (item is Kulkas k && !k.IsPurchased);
                 buyButton.Text = isNewPurchase ? $"Beli (${cost})" : $"Upgrade (${cost})";
-                buyButton.Disabled = currentMoney < cost;
+                buyButton.Disabled = !affordable;
                 IUpgradeable target = item;
                 buyButton.Pressed += () =>
                 {
                     if (target.TryUpgrade())
                     {
                         AchievementManager.TryUnlock("upgrade_first");
-                        RefreshShop();
+                        RefreshShop(preserveFocus: false);
+                        _closeButton?.GrabFocus();
                     }
                 };
             }
 
             row.AddChild(infoBox);
             row.AddChild(buyButton);
-            _itemsContainer.AddChild(row);
+            card.AddChild(row);
+            _itemsContainer.AddChild(card);
         }
 
-        // Tampilkan daftar Achievement di bawah item toko
+        // Header Pencapaian
         var achHeader = new Label();
-        achHeader.Text = "\n🏆 Pencapaian (Achievements)";
-        achHeader.AddThemeFontSizeOverride("font_size", 22);
+        achHeader.Text = "🏆 Pencapaian (Achievements)";
+        achHeader.AddThemeFontSizeOverride("font_size", 24);
+        achHeader.AddThemeColorOverride("font_color", new Color(1f, 0.88f, 0.35f));
         _itemsContainer.AddChild(achHeader);
 
         foreach (var ach in AchievementManager.AllAchievements)
         {
             bool unlocked = AchievementManager.IsUnlocked(ach.Id);
+            var achCard = new PanelContainer();
+            achCard.AddThemeStyleboxOverride("panel", unlocked ? _achUnlockedStyle : _achLockedStyle);
+
             var achLabel = new Label();
             achLabel.Text = unlocked
-                ? $"✅ {ach.Title} — {ach.Description} (Hadiah: +${ach.Reward})"
+                ? $"✅ {ach.Title} — {ach.Description} (+${ach.Reward})"
                 : $"🔒 {ach.Title} — {ach.Description} (Hadiah: +${ach.Reward})";
-            achLabel.AddThemeFontSizeOverride("font_size", 15);
-            achLabel.Modulate = unlocked ? new Color(0.55f, 1f, 0.6f) : new Color(0.7f, 0.7f, 0.7f);
-            _itemsContainer.AddChild(achLabel);
+            achLabel.AddThemeFontSizeOverride("font_size", 18);
+            achLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            achLabel.Modulate = unlocked ? new Color(0.75f, 1f, 0.78f) : new Color(0.8f, 0.82f, 0.84f);
+
+            achCard.AddChild(achLabel);
+            _itemsContainer.AddChild(achCard);
+        }
+
+        if (!preserveFocus)
+        {
+            _closeButton?.CallDeferred(Control.MethodName.GrabFocus);
         }
     }
 
@@ -185,6 +284,7 @@ public partial class ShopUI : CanvasLayer
         if (GameManager.Instance != null)
         {
             GameManager.Instance.OnStateChanged -= OnGameStateChanged;
+            GameManager.Instance.OnMoneyChanged -= OnMoneyChanged;
         }
     }
 }
