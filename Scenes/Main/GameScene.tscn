@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://Scenes/Stations/MejaKerja.tscn" id="2_meja"]
@@ -18,6 +18,11 @@
 [ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="16_trophy"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/shop.svg" id="17_shop"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/clock.svg" id="18_clock"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/pause.svg" id="19_pause"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/play.svg" id="20_play"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/restart.svg" id="21_restart"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/home.svg" id="22_home"]
+[ext_resource type="Script" path="res://Scripts/Managers/FarmCamera.cs" id="23_camera"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_001"]
 sky_top_color = Color(0.4, 0.7, 1.0, 1)
@@ -108,6 +113,7 @@ directional_shadow_max_distance = 30.0
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 14, 10)
 fov = 40.0
+script = ExtResource("23_camera")
 
 [node name="Floor" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -361,7 +367,7 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
 theme_override_font_sizes/font_size = 24
-text = "✅ +$200! Paket Deluxe"
+text = "+$200! Paket Deluxe"
 horizontal_alignment = 1
 
 [node name="StatusPill" type="PanelContainer" parent="HUD/MarginContainer/Layout"]
@@ -402,11 +408,24 @@ theme_override_styles/panel = SubResource("GameOverPanelStyle")
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="TitleLabel" type="Label" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="TitleRow" type="HBoxContainer" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="ClockIcon" type="TextureRect" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer/TitleRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("18_clock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer/TitleRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
 theme_override_font_sizes/font_size = 32
-text = "⏰ WAKTU RONDE HABIS!"
+text = "WAKTU RONDE HABIS!"
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer"]
@@ -416,9 +435,9 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 22
-text = "📦 Pengiriman Berhasil: 0
-💰 Uang Saat Ini: $0
-🏆 Tahap 1: Peternak Pemula"
+text = "Pengiriman Berhasil: 0
+Uang Saat Ini: $0
+Tahap 1: Peternak Pemula"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -427,18 +446,22 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="GameOverShopButton" type="Button" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer/Buttons"]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
-text = "🛒 Toko Upgrade [B]"
+text = "Toko Upgrade [B]"
+icon = ExtResource("17_shop")
+expand_icon = true
 
 [node name="RestartButton" type="Button" parent="HUD/GameOverOverlay/CenterContainer/PanelContainer/VBoxContainer/Buttons"]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
-text = "🔄 Main Ronde Baru [R]"
+text = "Main Ronde Baru [R]"
+icon = ExtResource("21_restart")
+expand_icon = true
 
 [node name="PauseOverlay" type="ColorRect" parent="HUD"]
 visible = false
@@ -467,38 +490,59 @@ theme_override_styles/panel = SubResource("GameOverPanelStyle")
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="TitleLabel" type="Label" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="TitleRow" type="HBoxContainer" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="PauseIcon" type="TextureRect" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer/TitleRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("19_pause")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer/TitleRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
 theme_override_font_sizes/font_size = 30
-text = "⏸️ GAME DIJEDA"
+text = "GAME DIJEDA"
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
 layout_mode = 2
 
 [node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "▶️ Lanjutkan [Esc]"
+text = "Lanjutkan [Esc]"
+icon = ExtResource("20_play")
+expand_icon = true
 
 [node name="PauseShopButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "🛒 Toko Upgrade [B]"
+text = "Toko Upgrade [B]"
+icon = ExtResource("17_shop")
+expand_icon = true
 
 [node name="PauseRestartButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "🔄 Mulai Ronde Baru"
+text = "Mulai Ronde Baru"
+icon = ExtResource("21_restart")
+expand_icon = true
 
 [node name="PauseMainMenuButton" type="Button" parent="HUD/PauseOverlay/CenterContainer/PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "🏠 Kembali ke Main Menu"
+text = "Kembali ke Main Menu"
+icon = ExtResource("22_home")
+expand_icon = true
 
 [node name="ShopUI" parent="." instance=ExtResource("11_shop")]

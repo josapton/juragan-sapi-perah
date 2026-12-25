@@ -24,12 +24,12 @@ public static class AchievementManager
 
     public static readonly AchievementInfo[] AllAchievements =
     {
-        new("first_milk", "🥇 Tetes Pertama", "Perah susu dari kandang sapi pertama kali", 25),
-        new("first_care", "🧼 Sayang Sapi", "Rawat & bersihkan sapi dengan tombol F", 30),
-        new("first_delivery", "📦 Pengiriman Pertama", "Berhasil memenuhi 1 pesanan pelanggan", 50),
-        new("deliveries_10", "🚚 Kurir Andal", "Berhasil memenuhi 10 pesanan pelanggan", 150),
-        new("upgrade_first", "🛠️ Modernisasi", "Beli atau upgrade alat/sapi di Toko", 50),
-        new("stage_5", "👑 Raja Dairy", "Capai Tahap 5: Raja Dairy", 300),
+        new("first_milk", "Tetes Pertama", "Perah susu dari kandang sapi pertama kali", 25),
+        new("first_care", "Sayang Sapi", "Rawat & bersihkan sapi dengan tombol F", 30),
+        new("first_delivery", "Pengiriman Pertama", "Berhasil memenuhi 1 pesanan pelanggan", 50),
+        new("deliveries_10", "Kurir Andal", "Berhasil memenuhi 10 pesanan pelanggan", 150),
+        new("upgrade_first", "Modernisasi", "Beli atau upgrade alat/sapi di Toko", 50),
+        new("stage_5", "Raja Dairy", "Capai Tahap 5: Raja Dairy", 300),
     };
 
     private static readonly HashSet<string> _unlocked = new();
@@ -65,7 +65,7 @@ public static class AchievementManager
                 GD.Print($"[AchievementManager] 🏆 UNLOCKED: {info.Title} (+${info.Reward})");
                 if (GameManager.Instance != null)
                 {
-                    GameManager.Instance.ShowNotification($"🏆 {info.Title} (+${info.Reward})!");
+                    GameManager.Instance.ShowNotification($"ACHIEVEMENT: {info.Title} (+${info.Reward})!");
                     GameManager.Instance.AddMoney(info.Reward);
                 }
                 SoundManager.Instance?.Play("upgrade");

@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Stations/KiosPenjualan.cs" id="1_station"]
 [ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
 [ext_resource type="PackedScene" path="res://Assets/Models/Stations/kios_penjualan.glb" id="3_model"]
+[ext_resource type="FontVariation" path="res://Resources/UI/FredokaBold.tres" id="4_font"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_001"]
 size = Vector3(2.0, 1.0, 1.2)
@@ -29,11 +30,13 @@ shape = SubResource("BoxShape3D_001")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
 
 [node name="StationLabel" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0)
 billboard = 1
-text = "🚛 Kios Penjualan"
-font_size = 32
-outline_size = 8
+font = ExtResource("4_font")
+font_size = 42
+outline_size = 10
+outline_modulate = Color(0.14, 0.1, 0.06, 1)
+text = "Kios Penjualan"
 
 [node name="SelectedVisual" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)

@@ -51,6 +51,7 @@ public partial class DairyObject : Node3D
     public void DestroySelf()
     {
         _dairyObjectParent?.ClearDairyObject();
+        Visible = false;
         QueueFree();
     }
 

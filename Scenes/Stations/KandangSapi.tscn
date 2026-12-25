@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Stations/KandangSapi.cs" id="1_station"]
 [ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
 [ext_resource type="PackedScene" path="res://Assets/Models/Cow/cow.glb" id="3_cow"]
 [ext_resource type="PackedScene" path="res://Assets/Models/Stations/kandang_base.glb" id="4_base"]
+[ext_resource type="FontVariation" path="res://Resources/UI/FredokaBold.tres" id="5_font"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_001"]
 size = Vector3(2.0, 1.2, 2.0)
@@ -35,12 +36,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="StationLabel" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.25, 0)
 billboard = 1
-text = "🐄 Sapi Lokal
-(Lv.1)"
-font_size = 32
-outline_size = 8
+font = ExtResource("5_font")
+font_size = 38
+outline_size = 10
+outline_modulate = Color(0.14, 0.1, 0.06, 1)
+text = "Sapi Lokal Lv.1
+Bersih: 100% [F]"
 
 [node name="SelectedVisual" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)

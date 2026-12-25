@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Stations/TempatLimbah.cs" id="1_station"]
 [ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
 [ext_resource type="PackedScene" path="res://Assets/Models/Stations/tempat_limbah.glb" id="3_model"]
+[ext_resource type="FontVariation" path="res://Resources/UI/FredokaBold.tres" id="4_font"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_001"]
 radius = 0.52
@@ -29,11 +30,13 @@ shape = SubResource("CylinderShape3D_001")
 [node name="Model" parent="." instance=ExtResource("3_model")]
 
 [node name="StationLabel" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
 billboard = 1
-text = "🗑️ Limbah"
-font_size = 28
-outline_size = 8
+font = ExtResource("4_font")
+font_size = 38
+outline_size = 10
+outline_modulate = Color(0.14, 0.1, 0.06, 1)
+text = "Limbah"
 
 [node name="SelectedVisual" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)

@@ -72,13 +72,13 @@ public partial class Kulkas : BaseStation, IUpgradeable
 
             if (playerObj.DairyObjectSO.ObjectName == "Susu Gosong")
             {
-                GameManager.Instance?.ShowNotification("⚠️ Jangan simpan Susu Gosong di kulkas!");
+                GameManager.Instance?.ShowNotification("Jangan simpan Susu Gosong di kulkas!");
                 return;
             }
 
             if (_storedItems.Count >= GetCapacity())
             {
-                GameManager.Instance?.ShowNotification($"🧊 Kulkas penuh! ({_storedItems.Count}/{GetCapacity()})");
+                GameManager.Instance?.ShowNotification($"Kulkas penuh! ({_storedItems.Count}/{GetCapacity()})");
                 return;
             }
 
@@ -107,15 +107,15 @@ public partial class Kulkas : BaseStation, IUpgradeable
     private void UpdateLabel()
     {
         if (_stationLabel == null) return;
-        string nextHint = _storedItems.Count > 0 ? $"\nBerikutnya: {_storedItems.Peek().so.ObjectName}" : "\n(Kosong)";
-        _stationLabel.Text = $"🧊 Kulkas ({_storedItems.Count}/{GetCapacity()}) Lv.{_upgradeLevel}{nextHint}";
+        string nextHint = _storedItems.Count > 0 ? $"\nAmbil: {_storedItems.Peek().so.ObjectName}" : "\n(Kosong)";
+        _stationLabel.Text = $"Kulkas ({_storedItems.Count}/{GetCapacity()}) Lv.{_upgradeLevel}{nextHint}";
     }
 
     // ========== IUpgradeable IMPLEMENTATION ==========
 
     public string GetUpgradeTitle()
     {
-        if (!IsPurchased) return "🆕 Beli Kulkas (Cold Storage)";
+        if (!IsPurchased) return "Beli Kulkas (Cold Storage)";
         return $"Kulkas Cold Storage (Lv.{_upgradeLevel})";
     }
 
@@ -154,7 +154,7 @@ public partial class Kulkas : BaseStation, IUpgradeable
             {
                 UnlockStation();
                 SoundManager.Instance?.Play("upgrade");
-                GameManager.Instance.ShowNotification("🧊 Kulkas berhasil dibeli!");
+                GameManager.Instance.ShowNotification("Kulkas berhasil dibeli!");
                 return true;
             }
             return false;

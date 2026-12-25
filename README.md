@@ -20,7 +20,12 @@
   - Upgrade **Sepatu Boot Juragan** (kecepatan gerak pemain Lv.1–3).
   - **Sistem Achievement** (`AchievementManager`) dengan bonus uang otomatis dan daftar pencapaian di menu Toko.
 - **Save/Load Otomatis (`SaveManager`):** Menyimpan uang, total penghasilan, tahap, mesin yang dibeli, dan level upgrade ke `user://savegame.json` (dengan opsi *Reset Progress* di Toko).
-- **UI, Pause, & Audio:** HUD uang/tahap/timer/pesanan, toast notifikasi, Menu Pause (`Esc`), layar Game Over (`R` untuk ronde baru), pagar pembatas arena, dan efek suara prosedural (`SoundManager`).
+- **UI, UX, Kamera, Pause, & Audio:**
+  - Tema terpadu (`Resources/UI/GameTheme.tres` & `FredokaBold.tres`) dengan font **Fredoka Bold** (`Assets/Fonts/`) dan **13 ikon vektor SVG custom** (`Assets/Icons/`) di seluruh menu serta label 3D station.
+  - **Main Menu Papan Kayu & Spanduk Kios:** Spanduk papan kayu menggantung yang bergoyang lembut di atas diorama 3D peternakan cerah dengan dock tombol horizontal dan ringkasan save.
+  - **Kamera Smooth Follow (`FarmCamera`):** Mengikuti pergerakan pemain secara cepat dan halus (tanpa goyangan/shake), dibatasi dalam area pagar, dengan **zoom-in ringan** saat berinteraksi (`E` / `F`).
+  - HUD pill kontras tinggi, **Order Cards** dengan progress bar & peringatan waktu, **badge lingkaran merah** di tombol `Toko [B]` saat ada upgrade terjangkau, animasi **Tween** pop-in/out & *punch* uang, toast notifikasi, Menu Pause (`Esc`), layar Game Over (`R`), serta navigasi keyboard/gamepad dengan *modal focus trap*.
+  - Pagar pembatas arena dan efek suara prosedural (`SoundManager`).
 
 ---
 
@@ -59,9 +64,9 @@ Scene utama: `Scenes/Main/MainMenu.tscn`.
 ## 📁 Struktur Proyek
 
 ```text
-Assets/       Folder aset seni, audio, dan font
-Resources/    Godot Resource (.tres) untuk DairyObjectSO & RecipeSO
-Scenes/       Scene permainan, player, stations, dairy objects, dan UI
+Assets/       Model 3D (.glb), ikon SVG, font, audio, dan tekstur
+Resources/    Godot Resource (.tres) untuk DairyObjectSO, RecipeSO, & tema UI (GameTheme.tres)
+Scenes/       Scene permainan, Main Menu, player, stations, dairy objects, dan UI
 Scripts/      Logika C# (Player, Stations, DairyObjects, Managers, Progression, UI)
 project.godot Konfigurasi proyek Godot & input mapping
 ```
