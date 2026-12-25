@@ -320,7 +320,7 @@ public partial class GameManager : Node
         {
             _currentStage = newStage;
             EmitSignal(SignalName.OnStageChanged, _currentStage);
-            ShowNotification($"🏆 NAIK TAHAP {newStage}: {GetStageName()}!");
+            ShowNotification($"NAIK TAHAP {newStage}: {GetStageName()}!");
             if (newStage >= 5)
             {
                 AchievementManager.TryUnlock("stage_5");

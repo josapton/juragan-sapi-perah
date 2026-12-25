@@ -108,7 +108,7 @@ public partial class KandangSapi : BaseStation, IUpgradeable
         if (_cowLevel < 5 && _milkCount % 5 == 0)
         {
             _cowLevel++;
-            GameManager.Instance?.ShowNotification($"🐄 {GetBreedName()} naik ke Cow Lv.{_cowLevel}!");
+            GameManager.Instance?.ShowNotification($"{GetBreedName()} naik ke Lv.{_cowLevel}!");
         }
 
         // Mesin Perah Otomatis menjaga kebersihan lebih baik (turun 8% vs 15%)
@@ -130,7 +130,7 @@ public partial class KandangSapi : BaseStation, IUpgradeable
         UpdateLabel();
         SoundManager.Instance?.Play("pickup");
         AchievementManager.TryUnlock("first_care");
-        GameManager.Instance?.ShowNotification($"🧼 {GetBreedName()} bersih & senang!");
+        GameManager.Instance?.ShowNotification($"{GetBreedName()} bersih & senang!");
         GD.Print($"[{Name}] Sapi dirawat! Kebersihan kembali 100%");
     }
 
@@ -155,9 +155,9 @@ public partial class KandangSapi : BaseStation, IUpgradeable
 
     private string GetBreedName() => _upgradeLevel switch
     {
-        2 => "Sapi Holstein",
-        3 => "Sapi Simmental",
-        4 => "Simmental + Auto-Perah",
+        2 => "Holstein",
+        3 => "Simmental",
+        4 => "Simmental [AUTO]",
         _ => "Sapi Lokal"
     };
 
@@ -165,16 +165,15 @@ public partial class KandangSapi : BaseStation, IUpgradeable
     {
         if (_stationLabel == null) return;
 
-        string autoTag = _upgradeLevel >= 4 ? " 🤖" : "";
         if (_cleanliness < 30)
         {
             _stationLabel.Modulate = new Color(1f, 0.45f, 0.2f);
-            _stationLabel.Text = $"🐄 {GetBreedName()}{autoTag} (Lv.{_cowLevel})\n⚠️ Kotor ({_cleanliness}%) [F] Rawat";
+            _stationLabel.Text = $"{GetBreedName()} Lv.{_cowLevel}\nKOTOR {_cleanliness}% [F] RAWAT";
         }
         else
         {
-            _stationLabel.Modulate = new Color(1f, 1f, 1f);
-            _stationLabel.Text = $"🐄 {GetBreedName()}{autoTag} (Lv.{_cowLevel})\nKebersihan: {_cleanliness}% [F]";
+            _stationLabel.Modulate = new Color(1f, 0.99f, 0.95f);
+            _stationLabel.Text = $"{GetBreedName()} Lv.{_cowLevel}\nBersih: {_cleanliness}% [F]";
         }
     }
 

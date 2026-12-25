@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Stations/StasiunPemrosesan.cs" id="1_station"]
 [ext_resource type="Script" path="res://Scripts/Stations/SelectedStationVisual.cs" id="2_visual"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/StationProgressBar.tscn" id="3_progressbar"]
 [ext_resource type="PackedScene" path="res://Assets/Models/Stations/mesin_pasteurisasi.glb" id="4_model"]
+[ext_resource type="FontVariation" path="res://Resources/UI/FredokaBold.tres" id="5_font"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_001"]
 size = Vector3(1.5, 1.0, 1.5)
@@ -37,9 +38,11 @@ transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 
 [node name="StationLabel" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
 billboard = 1
-text = "🔥 Pasteurisasi (Lv.1)"
-font_size = 32
-outline_size = 8
+font = ExtResource("5_font")
+font_size = 40
+outline_size = 10
+outline_modulate = Color(0.14, 0.1, 0.06, 1)
+text = "Pasteurisasi Lv.1"
 
 [node name="SelectedVisual" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)

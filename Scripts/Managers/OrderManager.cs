@@ -136,7 +136,7 @@ public partial class OrderManager : Node
 
                 GameManager.Instance.AddMoney(reward);
                 GameManager.Instance.DeliverySuccess();
-                GameManager.Instance.ShowNotification($"✅ +${reward}! {recipe.RecipeName}");
+                GameManager.Instance.ShowNotification($"+${reward}! {recipe.RecipeName}");
                 SoundManager.Instance?.Play("cash");
 
                 _waitingOrders.RemoveAt(i);

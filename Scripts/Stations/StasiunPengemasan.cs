@@ -103,7 +103,7 @@ public partial class StasiunPengemasan : BaseStation
     {
         if (_countLabel != null)
         {
-            _countLabel.Text = $"📦 Kemasan ({_paketCount}/{_maxPakets})";
+            _countLabel.Text = $"Kemasan ({_paketCount}/{_maxPakets})";
         }
     }
 }

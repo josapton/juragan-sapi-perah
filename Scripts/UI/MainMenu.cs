@@ -1,7 +1,7 @@
 using Godot;
 
 /// <summary>
-/// MainMenu — layar pembuka 3D live diorama Juragan Sapi Perah dengan animasi kamera lembut.
+/// MainMenu — Papan Kayu & Spanduk Kios menggantung di atas diorama 3D peternakan cerah penuh.
 /// </summary>
 public partial class MainMenu : Control
 {
@@ -13,6 +13,7 @@ public partial class MainMenu : Control
     private Button _playButton;
     private Button _newGameButton;
     private Button _quitButton;
+    private Control _hangingPivot;
     private Node3D _cameraPivot;
     private Node3D _cow;
     private float _animTime;
@@ -25,6 +26,7 @@ public partial class MainMenu : Control
         _playButton = FindChild("PlayButton", true, false) as Button;
         _newGameButton = FindChild("NewGameButton", true, false) as Button;
         _quitButton = FindChild("QuitButton", true, false) as Button;
+        _hangingPivot = GetNodeOrNull<Control>("TopHangingPivot");
         _cameraPivot = GetNodeOrNull<Node3D>("FarmBackdrop/CameraPivot");
         _cow = GetNodeOrNull<Node3D>("FarmBackdrop/HeroFarm/Cow");
 
@@ -40,13 +42,19 @@ public partial class MainMenu : Control
     {
         _animTime += (float)delta;
 
-        // Kamera diorama bergoyang/orbit lembut di atas peternakan
-        if (_cameraPivot != null)
+        // Spanduk papan kayu bergoyang lembut seperti tertiup angin
+        if (_hangingPivot != null)
         {
-            _cameraPivot.RotationDegrees = new Vector3(0f, Mathf.Sin(_animTime * 0.25f) * 14f, 0f);
+            _hangingPivot.RotationDegrees = Mathf.Sin(_animTime * 1.1f) * 1.4f;
         }
 
-        // Sapi bernapas lembut di latar belakang
+        // Kamera diorama bergoyang/orbit lembut di atas peternakan cerah
+        if (_cameraPivot != null)
+        {
+            _cameraPivot.RotationDegrees = new Vector3(0f, Mathf.Sin(_animTime * 0.24f) * 11f, 0f);
+        }
+
+        // Sapi bernapas lembut
         if (_cow != null)
         {
             Vector3 p = _cow.Position;
@@ -63,13 +71,13 @@ public partial class MainMenu : Control
             if (_savePill != null) _savePill.Visible = true;
             if (_saveMoneyLabel != null) _saveMoneyLabel.Text = $"${data.Money}";
             if (_saveInfoLabel != null) _saveInfoLabel.Text = $"Tahap {data.CurrentStage}  •  {data.SuccessfulDeliveries} Kiriman";
-            if (_playButton != null) _playButton.Text = "Lanjutkan Peternakan";
+            if (_playButton != null) _playButton.Text = "LANJUTKAN";
             if (_newGameButton != null) _newGameButton.Visible = true;
         }
         else
         {
             if (_savePill != null) _savePill.Visible = false;
-            if (_playButton != null) _playButton.Text = "Mulai Bermain";
+            if (_playButton != null) _playButton.Text = "MULAI MAIN";
             if (_newGameButton != null) _newGameButton.Visible = false;
         }
     }

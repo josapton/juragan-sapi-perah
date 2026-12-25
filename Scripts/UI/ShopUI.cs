@@ -20,6 +20,9 @@ public partial class ShopUI : CanvasLayer
     private StyleBoxFlat _rowMaxStyle;
     private StyleBoxFlat _achUnlockedStyle;
     private StyleBoxFlat _achLockedStyle;
+    private Texture2D _checkIcon;
+    private Texture2D _lockIcon;
+    private Texture2D _trophyIcon;
 
     private readonly List<IUpgradeable> _upgradeables = new();
 
@@ -32,6 +35,10 @@ public partial class ShopUI : CanvasLayer
         _itemsContainer = FindChild("ItemsContainer", true, false) as VBoxContainer;
         _closeButton = FindChild("CloseButton", true, false) as Button;
         _resetSaveButton = FindChild("ResetSaveButton", true, false) as Button;
+
+        _checkIcon = GD.Load<Texture2D>("res://Assets/Icons/check.svg");
+        _lockIcon = GD.Load<Texture2D>("res://Assets/Icons/lock.svg");
+        _trophyIcon = GD.Load<Texture2D>("res://Assets/Icons/trophy.svg");
 
         _rowAffordableStyle = MakeCardStyle(new Color(0.14f, 0.25f, 0.17f, 0.95f), new Color(0.95f, 0.8f, 0.28f, 0.95f));
         _rowCardStyle = MakeCardStyle(new Color(0.15f, 0.18f, 0.2f, 0.92f), new Color(0.32f, 0.4f, 0.36f, 0.72f));
@@ -160,14 +167,14 @@ public partial class ShopUI : CanvasLayer
 
         if (_shopMoneyLabel != null)
         {
-            _shopMoneyLabel.Text = $"💰 ${GameManager.Instance?.Money ?? 0}";
+            _shopMoneyLabel.Text = $"${GameManager.Instance?.Money ?? 0}";
         }
 
         if (_shopStageLabel != null)
         {
             int stage = GameManager.Instance?.CurrentStage ?? 1;
             string stageName = GameManager.Instance?.GetStageName() ?? "Peternak Pemula";
-            _shopStageLabel.Text = $"🏆 Tahap {stage}: {stageName}";
+            _shopStageLabel.Text = $"Tahap {stage}: {stageName}";
         }
 
         foreach (Node child in _itemsContainer.GetChildren())
@@ -195,7 +202,7 @@ public partial class ShopUI : CanvasLayer
             infoBox.AddThemeConstantOverride("separation", 4);
 
             var titleLabel = new Label();
-            titleLabel.Text = affordable ? $"✨ {item.GetUpgradeTitle()}" : item.GetUpgradeTitle();
+            titleLabel.Text = affordable ? $"{item.GetUpgradeTitle()}  [SIAP]" : item.GetUpgradeTitle();
             titleLabel.AddThemeFontSizeOverride("font_size", 20);
             if (affordable)
             {
@@ -216,7 +223,9 @@ public partial class ShopUI : CanvasLayer
             buyButton.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
             if (isMax)
             {
-                buyButton.Text = "✅ MAX";
+                buyButton.Text = "MAX";
+                buyButton.Icon = _checkIcon;
+                buyButton.ExpandIcon = true;
                 buyButton.Disabled = true;
             }
             else
@@ -243,12 +252,26 @@ public partial class ShopUI : CanvasLayer
             _itemsContainer.AddChild(card);
         }
 
-        // Header Pencapaian
+        // Header Pencapaian dengan SVG Trophy
+        var achHeaderRow = new HBoxContainer();
+        achHeaderRow.AddThemeConstantOverride("separation", 10);
+
+        var trophyRect = new TextureRect
+        {
+            Texture = _trophyIcon,
+            CustomMinimumSize = new Vector2(28, 28),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
+        };
         var achHeader = new Label();
-        achHeader.Text = "🏆 Pencapaian (Achievements)";
+        achHeader.Text = "Pencapaian (Achievements)";
         achHeader.AddThemeFontSizeOverride("font_size", 24);
         achHeader.AddThemeColorOverride("font_color", new Color(1f, 0.88f, 0.35f));
-        _itemsContainer.AddChild(achHeader);
+
+        achHeaderRow.AddChild(trophyRect);
+        achHeaderRow.AddChild(achHeader);
+        _itemsContainer.AddChild(achHeaderRow);
 
         foreach (var ach in AchievementManager.AllAchievements)
         {
@@ -256,15 +279,30 @@ public partial class ShopUI : CanvasLayer
             var achCard = new PanelContainer();
             achCard.AddThemeStyleboxOverride("panel", unlocked ? _achUnlockedStyle : _achLockedStyle);
 
+            var achRow = new HBoxContainer();
+            achRow.AddThemeConstantOverride("separation", 12);
+
+            var statusIcon = new TextureRect
+            {
+                Texture = unlocked ? _checkIcon : _lockIcon,
+                CustomMinimumSize = new Vector2(26, 26),
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
+            };
+
             var achLabel = new Label();
+            achLabel.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
             achLabel.Text = unlocked
-                ? $"✅ {ach.Title} — {ach.Description} (+${ach.Reward})"
-                : $"🔒 {ach.Title} — {ach.Description} (Hadiah: +${ach.Reward})";
+                ? $"{ach.Title} — {ach.Description} (+${ach.Reward})"
+                : $"{ach.Title} — {ach.Description} (Hadiah: +${ach.Reward})";
             achLabel.AddThemeFontSizeOverride("font_size", 18);
             achLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
             achLabel.Modulate = unlocked ? new Color(0.75f, 1f, 0.78f) : new Color(0.8f, 0.82f, 0.84f);
 
-            achCard.AddChild(achLabel);
+            achRow.AddChild(statusIcon);
+            achRow.AddChild(achLabel);
+            achCard.AddChild(achRow);
             _itemsContainer.AddChild(achCard);
         }
 

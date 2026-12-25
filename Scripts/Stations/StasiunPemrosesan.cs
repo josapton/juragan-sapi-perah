@@ -312,7 +312,7 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
 
             // Input tidak cocok dengan mode yang dipilih → beri tahu pemain (jangan diam-diam buat produk lain)
             GameManager.Instance?.ShowNotification(
-                $"⚠️ {selected.Output.ObjectName} butuh {selected.Input.ObjectName}! (Tekan F ganti mode)");
+                $"{selected.Output.ObjectName} butuh {selected.Input.ObjectName}! (Tekan F ganti mode)");
             return null;
         }
 
@@ -353,7 +353,7 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
             case State.Processing:
                 int pct = Mathf.Clamp(Mathf.RoundToInt(progress * 100f), 0, 100);
                 _stationLabel.Modulate = new Color(1f, 0.95f, 0.4f); // Kuning
-                _stationLabel.Text = $"⏳ {_currentRecipe?.Output.ObjectName ?? "Proses"}... {pct}%";
+                _stationLabel.Text = $"{_currentRecipe?.Output.ObjectName ?? "Proses"}... {pct}%";
                 break;
 
             case State.Done:
@@ -361,18 +361,18 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
                 {
                     // Peringatan hampir gosong!
                     _stationLabel.Modulate = new Color(1f, 0.35f, 0.1f); // Oranye-merah
-                    _stationLabel.Text = "⚠️ CEPAT AMBIL!\nHampir Gosong!";
+                    _stationLabel.Text = "CEPAT AMBIL!\nHampir Gosong!";
                 }
                 else
                 {
-                    _stationLabel.Modulate = new Color(0.3f, 1f, 0.4f); // Hijau terang
-                    _stationLabel.Text = $"✅ SIAP AMBIL!\n({_currentRecipe?.Output.ObjectName ?? "Selesai"})";
+                    _stationLabel.Modulate = new Color(0.35f, 1f, 0.45f); // Hijau terang
+                    _stationLabel.Text = $"SIAP AMBIL!\n({_currentRecipe?.Output.ObjectName ?? "Selesai"})";
                 }
                 break;
 
             case State.Burned:
-                _stationLabel.Modulate = new Color(1f, 0.2f, 0.2f); // Merah
-                _stationLabel.Text = "🔥 GOSONG!\nBuang ke Limbah";
+                _stationLabel.Modulate = new Color(1f, 0.25f, 0.22f); // Merah
+                _stationLabel.Text = "GOSONG!\nBuang ke Limbah";
                 break;
         }
     }
@@ -380,8 +380,8 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
     private void UpdateLabel()
     {
         if (_stationLabel == null) return;
-        _stationLabel.Modulate = new Color(1f, 1f, 1f);
-        string baseName = Name.ToString().Contains("Pasteurisasi") ? "🔥 Pasteurisasi" : "🫙 Fermentasi";
+        _stationLabel.Modulate = new Color(1f, 0.99f, 0.95f);
+        string baseName = Name.ToString().Contains("Pasteurisasi") ? "Pasteurisasi" : "Fermentasi";
         string modeTag = "";
         if (_processingRecipes != null && _processingRecipes.Length > 1 && _selectedRecipeIndex < _processingRecipes.Length)
         {
@@ -389,7 +389,7 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
             modeTag = $"\nMode: {selected.Output.ObjectName} [F]\n(Butuh: {selected.Input.ObjectName})";
         }
         string autoTag = (_canBurn && _upgradeLevel >= 3) ? " [AUTO]" : "";
-        _stationLabel.Text = $"{baseName} (Lv.{_upgradeLevel}{autoTag}){modeTag}";
+        _stationLabel.Text = $"{baseName} Lv.{_upgradeLevel}{autoTag}{modeTag}";
     }
 
     // ========== IUpgradeable IMPLEMENTATION ==========
@@ -397,7 +397,7 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
     public string GetUpgradeTitle()
     {
         string baseName = Name.ToString().Contains("Pasteurisasi") ? "Mesin Pasteurisasi" : "Mesin Fermentasi";
-        if (!IsPurchased) return $"🆕 Beli {baseName} Baru";
+        if (!IsPurchased) return $"Beli {baseName} Baru";
         return $"{baseName} (Lv.{_upgradeLevel})";
     }
 
@@ -436,7 +436,7 @@ public partial class StasiunPemrosesan : BaseStation, IUpgradeable
             {
                 UnlockStation();
                 SoundManager.Instance?.Play("upgrade");
-                GameManager.Instance.ShowNotification($"🆕 {Name} berhasil dibeli!");
+                GameManager.Instance.ShowNotification($"{Name} berhasil dibeli!");
                 GD.Print($"[{Name}] Mesin baru dibeli dan diaktifkan!");
                 return true;
             }

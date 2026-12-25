@@ -69,7 +69,7 @@ public partial class PaketDairy : DairyObject
 
         if (_contentList.Count == 0)
         {
-            _contentsLabel.Text = "📦 Kosong";
+            _contentsLabel.Text = "Paket Kosong";
             return;
         }
 
@@ -78,6 +78,6 @@ public partial class PaketDairy : DairyObject
         {
             names.Add(item.ObjectName);
         }
-        _contentsLabel.Text = "📦 " + string.Join(" + ", names);
+        _contentsLabel.Text = string.Join(" + ", names);
     }
 }

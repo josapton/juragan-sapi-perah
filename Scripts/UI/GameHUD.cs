@@ -224,7 +224,7 @@ public partial class GameHUD : CanvasLayer
             float countdown = GameManager.Instance.GetCountdownTimer();
             if (_statusLabel != null)
             {
-                _statusLabel.Text = $"🚦 Mulai dalam {Mathf.CeilToInt(countdown)}...";
+                _statusLabel.Text = $"Mulai dalam {Mathf.CeilToInt(countdown)}...";
             }
         }
     }
@@ -307,7 +307,7 @@ public partial class GameHUD : CanvasLayer
             var emptyCard = new PanelContainer();
             emptyCard.AddThemeStyleboxOverride("panel", _orderCardStyle);
             var emptyLabel = new Label();
-            emptyLabel.Text = "📋 Menunggu pesanan...";
+            emptyLabel.Text = "Menunggu pesanan...";
             emptyLabel.AddThemeFontSizeOverride("font_size", 18);
             emptyCard.AddChild(emptyLabel);
             _ordersList.AddChild(emptyCard);
@@ -332,7 +332,7 @@ public partial class GameHUD : CanvasLayer
 
             var nameLabel = new Label();
             nameLabel.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-            nameLabel.Text = urgent ? $"⚠️ {order.Recipe.RecipeName}" : order.Recipe.RecipeName;
+            nameLabel.Text = urgent ? $"[!] {order.Recipe.RecipeName}" : order.Recipe.RecipeName;
             nameLabel.AddThemeFontSizeOverride("font_size", 18);
 
             var rewardLabel = new Label();
@@ -410,9 +410,9 @@ public partial class GameHUD : CanvasLayer
             if (_gameOverOverlay.Visible && _gameOverStatsLabel != null && GameManager.Instance != null)
             {
                 _gameOverStatsLabel.Text =
-                    $"📦 Pengiriman Berhasil: {GameManager.Instance.SuccessfulDeliveries}\n" +
-                    $"💰 Uang Saat Ini: ${GameManager.Instance.Money}\n" +
-                    $"🏆 Tahap {GameManager.Instance.CurrentStage}: {GameManager.Instance.GetStageName()}";
+                    $"Pengiriman Berhasil: {GameManager.Instance.SuccessfulDeliveries}\n" +
+                    $"Uang Saat Ini: ${GameManager.Instance.Money}\n" +
+                    $"Tahap {GameManager.Instance.CurrentStage}: {GameManager.Instance.GetStageName()}";
                 if (!wasVisible)
                 {
                     AnimateModalPop(_gameOverOverlay, _gameOverPanel);
@@ -429,11 +429,11 @@ public partial class GameHUD : CanvasLayer
         _statusLabel.Text = state switch
         {
             GameManager.GameState.WaitingToStart => "Tekan [E] untuk mulai!  •  [B] Toko Upgrade  •  [F] Rawat / Ganti Mode",
-            GameManager.GameState.CountdownToStart => $"🚦 Mulai dalam {Mathf.CeilToInt(GameManager.Instance.GetCountdownTimer())}...",
+            GameManager.GameState.CountdownToStart => $"Mulai dalam {Mathf.CeilToInt(GameManager.Instance.GetCountdownTimer())}...",
             GameManager.GameState.GamePlaying => "[WASD] Gerak  •  [E] Interact  •  [F] Rawat / Mode  •  [B] Toko  •  [Esc] Pause",
-            GameManager.GameState.Paused => "⏸️ Game Dijeda — Tekan [Esc] untuk lanjut",
-            GameManager.GameState.Shopping => "🛒 Toko Upgrade — Tekan [B] untuk kembali",
-            GameManager.GameState.GameOver => "⏰ Ronde Selesai — Tekan [R] untuk ronde baru",
+            GameManager.GameState.Paused => "Game Dijeda — Tekan [Esc] untuk lanjut",
+            GameManager.GameState.Shopping => "Toko Upgrade — Tekan [B] untuk kembali",
+            GameManager.GameState.GameOver => "Ronde Selesai — Tekan [R] untuk ronde baru",
             _ => ""
         };
     }

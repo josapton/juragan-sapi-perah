@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://Scripts/UI/MainMenu.cs" id="1_menu"]
 [ext_resource type="Theme" path="res://Resources/UI/GameTheme.tres" id="2_theme"]
@@ -9,17 +9,21 @@
 [ext_resource type="PackedScene" path="res://Assets/Models/Stations/mesin_pasteurisasi.glb" id="7_pasteur"]
 [ext_resource type="PackedScene" path="res://Assets/Models/Stations/mesin_fermentasi.glb" id="8_ferment"]
 [ext_resource type="PackedScene" path="res://Assets/Models/Stations/meja_kerja.glb" id="9_meja"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/play.svg" id="10_play"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/trash.svg" id="11_trash"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/quit.svg" id="12_quit"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/coin.svg" id="13_coin"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="14_trophy"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Products/susu_segar.glb" id="10_susu"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Products/keju.glb" id="11_keju"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Products/es_krim.glb" id="12_eskrim"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Products/yogurt.glb" id="13_yogurt"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/play.svg" id="14_play"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/trash.svg" id="15_trash"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/quit.svg" id="16_quit"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/coin.svg" id="17_coin"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="18_trophy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
-sky_top_color = Color(0.32, 0.64, 0.96, 1)
-sky_horizon_color = Color(0.84, 0.92, 0.98, 1)
+sky_top_color = Color(0.28, 0.62, 0.96, 1)
+sky_horizon_color = Color(0.86, 0.94, 1.0, 1)
 ground_bottom_color = Color(0.32, 0.56, 0.22, 1)
-ground_horizon_color = Color(0.72, 0.86, 0.65, 1)
+ground_horizon_color = Color(0.75, 0.88, 0.68, 1)
 
 [sub_resource type="Sky" id="Sky"]
 sky_material = SubResource("SkyMat")
@@ -28,86 +32,165 @@ sky_material = SubResource("SkyMat")
 background_mode = 2
 sky = SubResource("Sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.95, 0.93, 0.86, 1)
-ambient_light_energy = 0.65
+ambient_light_color = Color(1, 0.97, 0.88, 1)
+ambient_light_energy = 0.72
 tonemap_mode = 2
 
 [sub_resource type="BoxMesh" id="GroundMesh"]
-size = Vector3(50, 0.4, 50)
+size = Vector3(60, 0.4, 60)
 
 [sub_resource type="StandardMaterial3D" id="GroundMat"]
-albedo_color = Color(0.38, 0.66, 0.26, 1)
-roughness = 0.9
+albedo_color = Color(0.4, 0.69, 0.26, 1)
+roughness = 0.92
 
-[sub_resource type="StyleBoxFlat" id="PrimaryBtnNormal"]
-bg_color = Color(0.95, 0.68, 0.14, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 6
-border_color = Color(0.68, 0.42, 0.06, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-content_margin_left = 26.0
-content_margin_top = 12.0
-content_margin_right = 26.0
-content_margin_bottom = 14.0
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 10
-shadow_offset = Vector2(0, 5)
+[sub_resource type="BoxMesh" id="FenceMesh"]
+size = Vector3(28, 0.85, 0.3)
 
-[sub_resource type="StyleBoxFlat" id="PrimaryBtnHover"]
-bg_color = Color(1, 0.76, 0.24, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 6
-border_color = Color(0.75, 0.48, 0.08, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-content_margin_left = 26.0
-content_margin_top = 12.0
-content_margin_right = 26.0
-content_margin_bottom = 14.0
-shadow_color = Color(0, 0, 0, 0.45)
-shadow_size = 12
-shadow_offset = Vector2(0, 6)
+[sub_resource type="StandardMaterial3D" id="FenceMat"]
+albedo_color = Color(0.56, 0.36, 0.18, 1)
 
-[sub_resource type="StyleBoxFlat" id="PrimaryBtnPressed"]
-bg_color = Color(0.86, 0.58, 0.1, 1)
-border_width_left = 2
+[sub_resource type="StyleBoxFlat" id="BannerBoardStyle"]
+bg_color = Color(0.99, 0.95, 0.84, 0.97)
+border_width_left = 5
 border_width_top = 5
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.58, 0.36, 0.04, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-content_margin_left = 26.0
-content_margin_top = 14.0
-content_margin_right = 26.0
-content_margin_bottom = 12.0
+border_width_right = 5
+border_width_bottom = 9
+border_color = Color(0.42, 0.24, 0.1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 40.0
+content_margin_top = 18.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+shadow_color = Color(0.1, 0.06, 0.02, 0.38)
+shadow_size = 14
+shadow_offset = Vector2(0, 8)
 
-[sub_resource type="StyleBoxFlat" id="SavePillStyle"]
-bg_color = Color(0.14, 0.11, 0.08, 0.84)
+[sub_resource type="StyleBoxFlat" id="RibbonStyle"]
+bg_color = Color(0.82, 0.25, 0.2, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 3
-border_color = Color(0.95, 0.78, 0.3, 0.9)
+border_color = Color(0.48, 0.12, 0.09, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="SignPrimaryNormal"]
+bg_color = Color(0.96, 0.68, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 7
+border_color = Color(0.55, 0.31, 0.04, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 32.0
+content_margin_top = 12.0
+content_margin_right = 32.0
+content_margin_bottom = 14.0
+shadow_color = Color(0, 0, 0, 0.38)
+shadow_size = 10
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="SignPrimaryHover"]
+bg_color = Color(1, 0.77, 0.22, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 7
+border_color = Color(0.62, 0.36, 0.06, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 32.0
+content_margin_top = 12.0
+content_margin_right = 32.0
+content_margin_bottom = 14.0
+shadow_color = Color(0, 0, 0, 0.44)
+shadow_size = 12
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="SignPrimaryPressed"]
+bg_color = Color(0.86, 0.56, 0.08, 1)
+border_width_left = 3
+border_width_top = 6
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.48, 0.26, 0.04, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="SignWoodNormal"]
+bg_color = Color(0.48, 0.3, 0.16, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.28, 0.16, 0.08, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+shadow_color = Color(0, 0, 0, 0.34)
+shadow_size = 7
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="SignWoodHover"]
+bg_color = Color(0.58, 0.38, 0.2, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.32, 0.18, 0.08, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 9
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="SavePillStyle"]
+bg_color = Color(0.22, 0.14, 0.08, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.96, 0.78, 0.3, 0.95)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 content_margin_left = 18.0
-content_margin_top = 8.0
+content_margin_top = 7.0
 content_margin_right = 18.0
-content_margin_bottom = 8.0
+content_margin_bottom = 7.0
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -125,9 +208,9 @@ script = ExtResource("1_menu")
 environment = SubResource("Env")
 
 [node name="SunLight" type="DirectionalLight3D" parent="FarmBackdrop"]
-transform = Transform3D(0.766, -0.454, 0.454, 0, 0.707, 0.707, -0.643, -0.542, 0.542, 8, 12, 8)
+transform = Transform3D(0.766, -0.454, 0.454, 0, 0.707, 0.707, -0.643, -0.542, 0.542, 8, 14, 9)
 light_color = Color(1, 0.96, 0.86, 1)
-light_energy = 1.15
+light_energy = 1.2
 shadow_enabled = true
 
 [node name="Ground" type="MeshInstance3D" parent="FarmBackdrop"]
@@ -135,186 +218,212 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 mesh = SubResource("GroundMesh")
 surface_material_override/0 = SubResource("GroundMat")
 
+[node name="BackFence" type="MeshInstance3D" parent="FarmBackdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -5.2)
+mesh = SubResource("FenceMesh")
+surface_material_override/0 = SubResource("FenceMat")
+
 [node name="HeroFarm" type="Node3D" parent="FarmBackdrop"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0)
 
 [node name="Kandang" parent="FarmBackdrop/HeroFarm" instance=ExtResource("4_kandang")]
-transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, -1.6, 0, -0.6)
+transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, -3.1, 0, -0.5)
 
 [node name="Cow" parent="FarmBackdrop/HeroFarm" instance=ExtResource("3_cow")]
-transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, -1.6, 0.7, -0.6)
+transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, -3.1, 0.7, -0.5)
 
 [node name="Farmer" parent="FarmBackdrop/HeroFarm" instance=ExtResource("5_player")]
-transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0.4, 0, 1.4)
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, -0.7, 0, 1.35)
 
 [node name="Kios" parent="FarmBackdrop/HeroFarm" instance=ExtResource("6_kios")]
-transform = Transform3D(0.906, 0, -0.423, 0, 1, 0, 0.423, 0, 0.906, 2.3, 0, -0.4)
+transform = Transform3D(0.906, 0, -0.423, 0, 1, 0, 0.423, 0, 0.906, 2.7, 0, -0.4)
 
 [node name="Pasteur" parent="FarmBackdrop/HeroFarm" instance=ExtResource("7_pasteur")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -2.5)
 
 [node name="Ferment" parent="FarmBackdrop/HeroFarm" instance=ExtResource("8_ferment")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -3.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -3.0)
 
 [node name="Meja" parent="FarmBackdrop/HeroFarm" instance=ExtResource("9_meja")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -2.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -2.8)
+
+[node name="PropSusu" parent="FarmBackdrop/HeroFarm" instance=ExtResource("10_susu")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 2.0, 1.0, -2.7)
+
+[node name="PropKeju" parent="FarmBackdrop/HeroFarm" instance=ExtResource("11_keju")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 2.55, 1.0, -2.55)
+
+[node name="PropEsKrim" parent="FarmBackdrop/HeroFarm" instance=ExtResource("12_eskrim")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 2.35, 1.06, -0.35)
+
+[node name="PropYogurt" parent="FarmBackdrop/HeroFarm" instance=ExtResource("13_yogurt")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 2.95, 1.06, -0.5)
 
 [node name="CameraPivot" type="Node3D" parent="FarmBackdrop"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.5)
 
 [node name="Camera3D" type="Camera3D" parent="FarmBackdrop/CameraPivot"]
-transform = Transform3D(1, 0, 0, 0, 0.899, 0.438, 0, -0.438, 0.899, 0, 3.8, 8.6)
+transform = Transform3D(1, 0, 0, 0, 0.914, 0.407, 0, -0.407, 0.914, 0, 3.6, 9.6)
 current = true
 fov = 38.0
 
-[node name="LeftShade" type="ColorRect" parent="."]
+[node name="TopHangingPivot" type="Control" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 0.0
+offset_right = 280.0
+offset_bottom = 250.0
 grow_horizontal = 2
-grow_vertical = 2
+pivot_offset = Vector2(280, 0)
 mouse_filter = 2
-color = Color(0.08, 0.14, 0.08, 0.36)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="RopeLeft" type="ColorRect" parent="TopHangingPivot"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = -10.0
+offset_right = 118.0
+offset_bottom = 52.0
+color = Color(0.54, 0.36, 0.18, 1)
+
+[node name="RopeRight" type="ColorRect" parent="TopHangingPivot"]
+layout_mode = 0
+offset_left = 442.0
+offset_top = -10.0
+offset_right = 452.0
+offset_bottom = 52.0
+color = Color(0.54, 0.36, 0.18, 1)
+
+[node name="SignBoard" type="PanelContainer" parent="TopHangingPivot"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -265.0
+offset_top = 42.0
+offset_right = 265.0
+offset_bottom = 212.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("BannerBoardStyle")
+
+[node name="BoardVBox" type="VBoxContainer" parent="TopHangingPivot/SignBoard"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="Badge" type="PanelContainer" parent="TopHangingPivot/SignBoard/BoardVBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("RibbonStyle")
+
+[node name="BadgeLabel" type="Label" parent="TopHangingPivot/SignBoard/BoardVBox/Badge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "DAIRY FARM TYCOON  •  EST. 2026"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="TopHangingPivot/SignBoard/BoardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.19, 0.06, 1)
+theme_override_colors/font_shadow_color = Color(0.95, 0.78, 0.3, 0.65)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 56
+text = "JURAGAN SAPI PERAH"
+horizontal_alignment = 1
+
+[node name="BottomDock" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -190.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 84
-theme_override_constants/margin_top = 60
-theme_override_constants/margin_right = 84
-theme_override_constants/margin_bottom = 44
+grow_vertical = 0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 26
 
-[node name="Columns" type="VBoxContainer" parent="Margin"]
+[node name="DockVBox" type="VBoxContainer" parent="BottomDock"]
 layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="SpacerTop" type="Control" parent="Margin/Columns"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="LeftColumn" type="VBoxContainer" parent="Margin/Columns"]
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-size_flags_horizontal = 0
+alignment = 2
 theme_override_constants/separation = 14
 
-[node name="TitleTop" type="Label" parent="Margin/Columns/LeftColumn"]
+[node name="SavePill" type="PanelContainer" parent="BottomDock/DockVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
-theme_override_colors/font_outline_color = Color(0.24, 0.14, 0.06, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
-theme_override_constants/outline_size = 12
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 6
-theme_override_font_sizes/font_size = 64
-text = "JURAGAN"
-
-[node name="TitleBottom" type="Label" parent="Margin/Columns/LeftColumn"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.28, 1)
-theme_override_colors/font_outline_color = Color(0.28, 0.15, 0.04, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
-theme_override_constants/outline_size = 14
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 7
-theme_override_font_sizes/font_size = 72
-text = "SAPI PERAH"
-
-[node name="SubtitleLabel" type="Label" parent="Margin/Columns/LeftColumn"]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.1, 0.14, 0.08, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
-text = "Perah susu, olah produk dairy & bangun kerajaan peternakan!"
-autowrap_mode = 2
-
-[node name="SavePill" type="PanelContainer" parent="Margin/Columns/LeftColumn"]
-layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("SavePillStyle")
 
-[node name="SaveRow" type="HBoxContainer" parent="Margin/Columns/LeftColumn/SavePill"]
+[node name="SaveRow" type="HBoxContainer" parent="BottomDock/DockVBox/SavePill"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="CoinIcon" type="TextureRect" parent="Margin/Columns/LeftColumn/SavePill/SaveRow"]
-custom_minimum_size = Vector2(26, 26)
+[node name="CoinIcon" type="TextureRect" parent="BottomDock/DockVBox/SavePill/SaveRow"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-texture = ExtResource("13_coin")
+texture = ExtResource("17_coin")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SaveMoneyLabel" type="Label" parent="Margin/Columns/LeftColumn/SavePill/SaveRow"]
+[node name="SaveMoneyLabel" type="Label" parent="BottomDock/DockVBox/SavePill/SaveRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.92, 0.45, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "$0"
 
-[node name="TrophyIcon" type="TextureRect" parent="Margin/Columns/LeftColumn/SavePill/SaveRow"]
-custom_minimum_size = Vector2(26, 26)
+[node name="TrophyIcon" type="TextureRect" parent="BottomDock/DockVBox/SavePill/SaveRow"]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-texture = ExtResource("14_trophy")
+texture = ExtResource("18_trophy")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SaveInfoLabel" type="Label" parent="Margin/Columns/LeftColumn/SavePill/SaveRow"]
+[node name="SaveInfoLabel" type="Label" parent="BottomDock/DockVBox/SavePill/SaveRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "Tahap 1"
 
-[node name="ButtonsSpacer" type="Control" parent="Margin/Columns/LeftColumn"]
-custom_minimum_size = Vector2(0, 10)
+[node name="SignpostRow" type="HBoxContainer" parent="BottomDock/DockVBox"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
 
-[node name="PlayButton" type="Button" parent="Margin/Columns/LeftColumn"]
-custom_minimum_size = Vector2(400, 68)
+[node name="NewGameButton" type="Button" parent="BottomDock/DockVBox/SignpostRow"]
+custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_colors/font_color = Color(0.24, 0.14, 0.03, 1)
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 19
+theme_override_styles/hover = SubResource("SignWoodHover")
+theme_override_styles/normal = SubResource("SignWoodNormal")
+text = "Reset Save"
+icon = ExtResource("15_trash")
+expand_icon = true
+
+[node name="PlayButton" type="Button" parent="BottomDock/DockVBox/SignpostRow"]
+custom_minimum_size = Vector2(300, 72)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.24, 0.13, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.2, 0.1, 0.02, 1)
 theme_override_colors/font_hover_color = Color(0.2, 0.1, 0.02, 1)
 theme_override_font_sizes/font_size = 26
-theme_override_styles/hover = SubResource("PrimaryBtnHover")
-theme_override_styles/normal = SubResource("PrimaryBtnNormal")
-theme_override_styles/pressed = SubResource("PrimaryBtnPressed")
-text = "Lanjutkan Peternakan"
-icon = ExtResource("10_play")
+theme_override_styles/hover = SubResource("SignPrimaryHover")
+theme_override_styles/normal = SubResource("SignPrimaryNormal")
+theme_override_styles/pressed = SubResource("SignPrimaryPressed")
+text = "LANJUTKAN"
+icon = ExtResource("14_play")
 expand_icon = true
 
-[node name="SecondaryRow" type="HBoxContainer" parent="Margin/Columns/LeftColumn"]
+[node name="QuitButton" type="Button" parent="BottomDock/DockVBox/SignpostRow"]
+custom_minimum_size = Vector2(160, 56)
 layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="NewGameButton" type="Button" parent="Margin/Columns/LeftColumn/SecondaryRow"]
-custom_minimum_size = Vector2(220, 52)
-layout_mode = 2
+size_flags_vertical = 4
 theme_override_font_sizes/font_size = 19
-text = "Reset Save"
-icon = ExtResource("11_trash")
-expand_icon = true
-
-[node name="QuitButton" type="Button" parent="Margin/Columns/LeftColumn/SecondaryRow"]
-custom_minimum_size = Vector2(168, 52)
-layout_mode = 2
-theme_override_font_sizes/font_size = 19
+theme_override_styles/hover = SubResource("SignWoodHover")
+theme_override_styles/normal = SubResource("SignWoodNormal")
 text = "Keluar"
-icon = ExtResource("12_quit")
+icon = ExtResource("16_quit")
 expand_icon = true
-
-[node name="SpacerBottom" type="Control" parent="Margin/Columns"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="ControlsHint" type="Label" parent="Margin/Columns"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.96, 0.92, 0.92)
-theme_override_colors/font_outline_color = Color(0.1, 0.14, 0.08, 0.9)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 18
-text = "[WASD] Gerak   •   [E] Interact   •   [F] Rawat / Ganti Mode   •   [B] Toko Upgrade   •   [Esc] Pause"
-horizontal_alignment = 1

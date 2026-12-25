@@ -1,23 +1,30 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://Scripts/UI/ShopUI.cs" id="1_shop"]
 [ext_resource type="Theme" path="res://Resources/UI/GameTheme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/shop.svg" id="3_shop"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/coin.svg" id="4_coin"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/trophy.svg" id="5_trophy"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/trash.svg" id="6_trash"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Panel"]
-bg_color = Color(0.11, 0.14, 0.15, 0.96)
+bg_color = Color(0.14, 0.12, 0.1, 0.96)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
-border_width_bottom = 3
+border_width_bottom = 5
 border_color = Color(0.95, 0.78, 0.3, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
 content_margin_left = 32.0
 content_margin_top = 26.0
 content_margin_right = 32.0
 content_margin_bottom = 26.0
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 14
+shadow_offset = Vector2(0, 8)
 
 [node name="ShopUI" type="CanvasLayer"]
 layer = 10
@@ -41,35 +48,64 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 
 [node name="ShopPanel" type="PanelContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(820, 560)
+custom_minimum_size = Vector2(840, 580)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_Panel")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/ShopPanel"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="Header" type="HBoxContainer" parent="CenterContainer/ShopPanel/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
+
+[node name="ShopIcon" type="TextureRect" parent="CenterContainer/ShopPanel/VBoxContainer/Header"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_shop")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/ShopPanel/VBoxContainer/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
 theme_override_font_sizes/font_size = 30
-text = "🛒 Toko & Upgrade Peternakan"
+text = "Toko & Upgrade Peternakan"
+
+[node name="CoinIcon" type="TextureRect" parent="CenterContainer/ShopPanel/VBoxContainer/Header"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ShopMoneyLabel" type="Label" parent="CenterContainer/ShopPanel/VBoxContainer/Header"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.98, 0.72, 1)
+theme_override_colors/font_color = Color(1, 0.92, 0.48, 1)
 theme_override_font_sizes/font_size = 26
-text = "💰 $0"
+text = "$0"
 
-[node name="ShopStageLabel" type="Label" parent="CenterContainer/ShopPanel/VBoxContainer"]
+[node name="StageRow" type="HBoxContainer" parent="CenterContainer/ShopPanel/VBoxContainer"]
 layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TrophyIcon" type="TextureRect" parent="CenterContainer/ShopPanel/VBoxContainer/StageRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShopStageLabel" type="Label" parent="CenterContainer/ShopPanel/VBoxContainer/StageRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.62, 1)
 theme_override_font_sizes/font_size = 18
-text = "🏆 Tahap 1: Peternak Pemula"
+text = "Tahap 1: Peternak Pemula"
 
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/ShopPanel/VBoxContainer"]
 layout_mode = 2
@@ -92,13 +128,15 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="ResetSaveButton" type="Button" parent="CenterContainer/ShopPanel/VBoxContainer/FooterButtons"]
-custom_minimum_size = Vector2(210, 48)
+custom_minimum_size = Vector2(220, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "🗑️ Reset Progress"
+text = "Reset Progress"
+icon = ExtResource("6_trash")
+expand_icon = true
 
 [node name="CloseButton" type="Button" parent="CenterContainer/ShopPanel/VBoxContainer/FooterButtons"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20

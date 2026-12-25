@@ -28,4 +28,3 @@ surface_material_override/0 = SubResource("Material_BG")
 
 [node name="Fill" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_Fill")
-surface_material_override/0 = SubResource("Material_Fill")

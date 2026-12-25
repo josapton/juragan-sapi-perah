@@ -173,6 +173,7 @@ public partial class Player : CharacterBody3D, IDairyObjectParent, IUpgradeable
         if (_selectedStation != null)
         {
             _selectedStation.Interact(this);
+            FarmCamera.Instance?.PulseInteractZoom();
         }
     }
 
@@ -184,6 +185,7 @@ public partial class Player : CharacterBody3D, IDairyObjectParent, IUpgradeable
         if (_selectedStation != null)
         {
             _selectedStation.InteractAlternate(this);
+            FarmCamera.Instance?.PulseInteractZoom();
         }
     }
 

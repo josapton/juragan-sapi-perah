@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://Scripts/DairyObjects/PaketDairy.cs" id="1_paket"]
 [ext_resource type="PackedScene" path="res://Assets/Models/Products/paket_dairy.glb" id="2_model"]
+[ext_resource type="FontVariation" path="res://Resources/UI/FredokaBold.tres" id="3_font"]
 
 [node name="DairyObject_PaketDairy" type="Node3D"]
 script = ExtResource("1_paket")
@@ -9,8 +10,10 @@ script = ExtResource("1_paket")
 [node name="Model" parent="." instance=ExtResource("2_model")]
 
 [node name="ContentsLabel" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 billboard = 1
-text = "📦 Kosong"
-font_size = 24
-outline_size = 6
+font = ExtResource("3_font")
+font_size = 30
+outline_size = 8
+outline_modulate = Color(0.14, 0.1, 0.06, 1)
+text = "Paket Kosong"
