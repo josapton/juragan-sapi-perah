@@ -1,1 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="124" height="124" x="2" y="2" fill="#363d52" stroke="#212532" stroke-width="4" rx="14"/><g fill="#fff" transform="translate(12.322 12.322)scale(.101)"><path d="M105 673v33q407 354 814 0v-33z"/><path fill="#478cbf" d="m105 673 152 14q12 1 15 14l4 67 132 10 8-61q2-11 15-15h162q13 4 15 15l8 61 132-10 4-67q3-13 15-14l152-14V427q30-39 56-81-35-59-83-108-43 20-82 47-40-37-88-64 7-51 8-102-59-28-123-42-26 43-46 89-49-7-98 0-20-46-46-89-64 14-123 42 1 51 8 102-48 27-88 64-39-27-82-47-48 49-83 108 26 42 56 81zm0 33v39c0 276 813 276 814 0v-39l-134 12-5 69q-2 10-14 13l-162 11q-12 0-16-11l-10-65H446l-10 65q-4 11-16 11l-162-11q-12-3-14-13l-5-69z"/><path d="M483 600c0 34 58 34 58 0v-86c0-34-58-34-58 0z"/><circle cx="725" cy="526" r="90"/><circle cx="299" cy="526" r="90"/></g><g fill="#414042" transform="translate(12.322 12.322)scale(.101)"><circle cx="307" cy="532" r="60"/><circle cx="717" cy="532" r="60"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5AC8FA"/>
+      <stop offset="65%" stop-color="#76C945"/>
+      <stop offset="100%" stop-color="#3F8F25"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE680"/>
+      <stop offset="100%" stop-color="#E69B19"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square app icon background -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bgGrad)" stroke="#3D2512" stroke-width="10"/>
+  <rect x="18" y="18" width="220" height="220" rx="44" fill="none" stroke="url(#goldRim)" stroke-width="8"/>
+
+  <!-- Cute Holstein cow head centered -->
+  <g transform="translate(128, 134)">
+    <!-- Horns -->
+    <path d="M-54,-46 Q-74,-78 -44,-82 Q-38,-68 -36,-54 Z" fill="#F6DFB0" stroke="#3D2512" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 54,-46 Q 74,-78  44,-82 Q 38,-68  36,-54 Z" fill="#F6DFB0" stroke="#3D2512" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Ears -->
+    <g transform="translate(-76, -26) rotate(-18)">
+      <ellipse cx="0" cy="0" rx="30" ry="15" fill="#FFFFFF" stroke="#3D2512" stroke-width="6"/>
+      <ellipse cx="3" cy="1" rx="18" ry="8" fill="#F6B2B8"/>
+    </g>
+    <g transform="translate(76, -26) rotate(18)">
+      <ellipse cx="0" cy="0" rx="30" ry="15" fill="#2A2422" stroke="#3D2512" stroke-width="6"/>
+      <ellipse cx="-3" cy="1" rx="18" ry="8" fill="#F6B2B8"/>
+    </g>
+
+    <!-- Head -->
+    <ellipse cx="0" cy="-12" rx="68" ry="58" fill="#FFFFFF" stroke="#3D2512" stroke-width="7"/>
+
+    <!-- Holstein spots -->
+    <path d="M-58,-32 Q-44,-64 -8,-56 Q-20,-32 -36,-20 Q-52,-16 -58,-32 Z" fill="#2A2422"/>
+    <path d="M 28,-52 Q 60,-44  62,-12 Q 44,-6  32,-24 Q 22,-40  28,-52 Z" fill="#2A2422"/>
+
+    <!-- Hair tuft -->
+    <path d="M-16,-66 Q-6,-88 6,-70 Q18,-86 22,-62 Z" fill="#2A2422" stroke="#3D2512" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Red bandana collar -->
+    <path d="M-58,36 Q0,66 58,36 L64,66 Q0,84 -64,66 Z" fill="#CC2929" stroke="#3D2512" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Golden cowbell -->
+    <circle cx="0" cy="60" r="15" fill="url(#goldRim)" stroke="#3D2512" stroke-width="5"/>
+    <circle cx="0" cy="62" r="4.5" fill="#3D2512"/>
+
+    <!-- Eyes -->
+    <ellipse cx="-26" cy="-16" rx="9" ry="11" fill="#2A1E17"/>
+    <circle cx="-23" cy="-20" r="3.5" fill="#FFFFFF"/>
+    <ellipse cx=" 26" cy="-16" rx="9" ry="11" fill="#2A1E17"/>
+    <circle cx=" 29" cy="-20" r="3.5" fill="#FFFFFF"/>
+
+    <!-- Muzzle -->
+    <ellipse cx="0" cy="20" rx="46" ry="27" fill="#F9B8BE" stroke="#3D2512" stroke-width="6"/>
+    <ellipse cx="-16" cy="18" rx="6" ry="7.5" fill="#7D3B41" transform="rotate(-12 -16 18)"/>
+    <ellipse cx=" 16" cy="18" rx="6" ry="7.5" fill="#7D3B41" transform="rotate(12 16 18)"/>
+    <path d="M-14,32 Q0,42 14,32" fill="none" stroke="#6E2E34" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Rosy cheeks -->
+    <ellipse cx="-44" cy="4" rx="10" ry="6" fill="#FF9AA2" opacity="0.6"/>
+    <ellipse cx=" 44" cy="4" rx="10" ry="6" fill="#FF9AA2" opacity="0.6"/>
+  </g>
+</svg>
