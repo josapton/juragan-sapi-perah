@@ -1,4 +1,8 @@
-# 🐄 Juragan Sapi Perah
+<p align="center">
+  <img src="Assets/Icons/logo.svg" alt="Juragan Sapi Perah Logo" width="520" />
+</p>
+
+# Juragan Sapi Perah
 
 **Juragan Sapi Perah** adalah game simulasi manajemen peternakan sapi perah 3D bergaya *Kitchen Chaos* yang dibangun menggunakan **Godot Engine 4.7.2 .NET (C#)**. Pemain mengelola alur produksi dairy dari memerah sapi, memproses susu, mengemas paket pesanan, menjual di kios, hingga menginvestasikan keuntungan untuk membeli mesin baru dan meng-upgrade peternakan.
 
@@ -8,7 +12,7 @@
 
 ## 🎮 Fitur yang Sudah Diimplementasikan
 
-- **Kontrol & Interaksi:** Gerakan 3D top-down (`WASD` / Arrow Keys), animasi jalan, deteksi raycast station dengan highlight visual (`E` untuk interact, `F` untuk ganti mode resep).
+- **Kontrol & Karakter Pemain:** Gerakan 3D top-down (`WASD` / Arrow Keys) dengan karakter `CharacterBody3D` peternak Indonesia (`player.glb` kaos panjang `#GGMU`, rambut mullet, sepatu boots), **animasi prosedural** (ayunan tangan & kaki, pose angkat barang, *breathing idle*, dorongan interaksi, & ayunan mullet), serta deteksi raycast station dengan highlight visual (`E` untuk interact, `F` untuk ganti mode resep).
 - **Kandang Sapi:** Memerah susu mentah dengan model sapi low-poly animasi idle. Mendukung **Perawatan Sapi** (`F` untuk membersihkan kandang & menjaga kebersihan), **Leveling Sapi** (naik hingga Cow Lv.5 setiap 5x perah), upgrade breed (**Sapi Lokal → Sapi Holstein (+\$10) → Sapi Simmental (+\$25)**), serta **Mesin Perah Otomatis (`Auto-Perah Lv.4`)**.
 - **Mesin Pasteurisasi:** Mengolah *Susu Mentah → Susu Segar* dengan state machine (`Idle → Processing → Done → Burned`), progress bar 3D, label indikator status (`SIAP AMBIL!`, `Hampir Gosong!`), dan upgrade Lv.1–3 (Lv.3 memiliki fitur **Auto-Stop** anti gosong).
 - **Mesin Fermentasi:** Mengolah *Susu Mentah → Yogurt / Keju* dan *Susu Segar → Mentega / Es Krim* (tekan `F` untuk mengganti target produk) dengan upgrade kecepatan Lv.1–3.
@@ -23,7 +27,7 @@
 - **UI, UX, Kamera, Pause, & Audio:**
   - Tema terpadu (`Resources/UI/GameTheme.tres` & `FredokaBold.tres`) dengan font **Fredoka Bold** (`Assets/Fonts/`) dan **13 ikon vektor SVG custom** (`Assets/Icons/`) di seluruh menu serta label 3D station.
   - **Main Menu Papan Kayu & Spanduk Kios:** Spanduk papan kayu menggantung yang bergoyang lembut di atas diorama 3D peternakan cerah dengan dock tombol horizontal dan ringkasan save.
-  - **Kamera Smooth Follow (`FarmCamera`):** Mengikuti pergerakan pemain secara cepat dan halus (tanpa goyangan/shake), dibatasi dalam area pagar, dengan **zoom-in ringan** saat berinteraksi (`E` / `F`).
+  - **Kamera Smooth Follow (`FarmCamera`):** Mengikuti pergerakan pemain secara cepat dan halus (tanpa goyangan/shake), dibatasi dalam area pagar.
   - HUD pill kontras tinggi, **Order Cards** dengan progress bar & peringatan waktu, **badge lingkaran merah** di tombol `Toko [B]` saat ada upgrade terjangkau, animasi **Tween** pop-in/out & *punch* uang, toast notifikasi, Menu Pause (`Esc`), layar Game Over (`R`), serta navigasi keyboard/gamepad dengan *modal focus trap*.
   - Pagar pembatas arena dan efek suara prosedural (`SoundManager`).
 
