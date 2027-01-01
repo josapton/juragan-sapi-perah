@@ -79,6 +79,19 @@ public partial class Player : CharacterBody3D, IDairyObjectParent, IUpgradeable
         GD.Print("[Player] Ready! Controls: WASD=Move, E=Interact, F=Alt Interact");
     }
 
+    public override void _ExitTree()
+    {
+        if (_gameInput != null)
+        {
+            _gameInput.OnInteractAction -= GameInput_OnInteractAction;
+            _gameInput.OnInteractAlternateAction -= GameInput_OnInteractAlternateAction;
+        }
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;

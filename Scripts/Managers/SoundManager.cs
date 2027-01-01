@@ -17,7 +17,7 @@ public partial class SoundManager : Node
 
     public override void _Ready()
     {
-        if (Instance != null && Instance != this)
+        if (Instance != null && GodotObject.IsInstanceValid(Instance) && Instance != this)
         {
             QueueFree();
             return;
@@ -33,6 +33,14 @@ public partial class SoundManager : Node
         AddChild(_sfxPlayer2);
 
         GenerateSounds();
+    }
+
+    public override void _ExitTree()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
     }
 
     private void GenerateSounds()

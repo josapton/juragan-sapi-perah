@@ -53,7 +53,7 @@ public partial class GameManager : Node
 
     public override void _Ready()
     {
-        if (Instance != null && Instance != this)
+        if (Instance != null && GodotObject.IsInstanceValid(Instance) && Instance != this)
         {
             QueueFree();
             return;
@@ -61,7 +61,7 @@ public partial class GameManager : Node
         Instance = this;
 
         // Buat SoundManager jika belum ada
-        if (SoundManager.Instance == null)
+        if (SoundManager.Instance == null || !GodotObject.IsInstanceValid(SoundManager.Instance))
         {
             var soundMgr = new SoundManager();
             soundMgr.Name = "SoundManager";
@@ -70,6 +70,14 @@ public partial class GameManager : Node
 
         CallDeferred(MethodName.LoadSavedProgress);
         GD.Print("[GameManager] Juragan Sapi Perah - Game Initialized!");
+    }
+
+    public override void _ExitTree()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
     }
 
     private void LoadSavedProgress()
@@ -185,7 +193,9 @@ public partial class GameManager : Node
 
     public void TogglePause()
     {
-        if (_currentState == GameState.GamePlaying)
+        if (_currentState == GameState.GamePlaying
+            || _currentState == GameState.WaitingToStart
+            || _currentState == GameState.CountdownToStart)
         {
             _stateBeforePause = _currentState;
             ChangeState(GameState.Paused);
