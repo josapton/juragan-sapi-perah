@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://Scenes/Stations/MejaKerja.tscn" id="2_meja"]
@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" path="res://Assets/Icons/restart.svg" id="21_restart"]
 [ext_resource type="Texture2D" path="res://Assets/Icons/home.svg" id="22_home"]
 [ext_resource type="Script" path="res://Scripts/Managers/FarmCamera.cs" id="23_camera"]
+[ext_resource type="PackedScene" path="res://Assets/Models/Environment/fence_segment.glb" id="24_fence"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_001"]
 sky_top_color = Color(0.4, 0.7, 1.0, 1)
@@ -69,17 +70,8 @@ content_margin_bottom = 28.0
 [sub_resource type="BoxShape3D" id="FenceHShape"]
 size = Vector3(24, 1.5, 0.4)
 
-[sub_resource type="BoxMesh" id="FenceHMesh"]
-size = Vector3(24, 0.8, 0.3)
-
 [sub_resource type="BoxShape3D" id="FenceVShape"]
 size = Vector3(0.4, 1.5, 20)
-
-[sub_resource type="BoxMesh" id="FenceVMesh"]
-size = Vector3(0.3, 0.8, 20)
-
-[sub_resource type="StandardMaterial3D" id="FenceMat"]
-albedo_color = Color(0.52, 0.34, 0.18, 1)
 
 [sub_resource type="StyleBoxFlat" id="ShopBadgeStyle"]
 bg_color = Color(0.92, 0.22, 0.18, 1)
@@ -136,40 +128,86 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -9.8)
 shape = SubResource("FenceHShape")
 
-[node name="NorthMesh" type="MeshInstance3D" parent="FenceWalls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -9.8)
-mesh = SubResource("FenceHMesh")
-surface_material_override/0 = SubResource("FenceMat")
-
 [node name="SouthCol" type="CollisionShape3D" parent="FenceWalls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 9.8)
 shape = SubResource("FenceHShape")
-
-[node name="SouthMesh" type="MeshInstance3D" parent="FenceWalls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 9.8)
-mesh = SubResource("FenceHMesh")
-surface_material_override/0 = SubResource("FenceMat")
 
 [node name="WestCol" type="CollisionShape3D" parent="FenceWalls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 0.75, 0)
 shape = SubResource("FenceVShape")
 
-[node name="WestMesh" type="MeshInstance3D" parent="FenceWalls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 0.4, 0)
-mesh = SubResource("FenceVMesh")
-surface_material_override/0 = SubResource("FenceMat")
-
 [node name="EastCol" type="CollisionShape3D" parent="FenceWalls"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0.75, 0)
 shape = SubResource("FenceVShape")
 
-[node name="EastMesh" type="MeshInstance3D" parent="FenceWalls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 0.4, 0)
-mesh = SubResource("FenceVMesh")
-surface_material_override/0 = SubResource("FenceMat")
+[node name="FenceN1" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -9.8)
+
+[node name="FenceN2" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -9.8)
+
+[node name="FenceN3" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -9.8)
+
+[node name="FenceN4" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -9.8)
+
+[node name="FenceN5" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -9.8)
+
+[node name="FenceN6" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -9.8)
+
+[node name="FenceS1" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 9.8)
+
+[node name="FenceS2" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 9.8)
+
+[node name="FenceS3" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 9.8)
+
+[node name="FenceS4" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 9.8)
+
+[node name="FenceS5" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 9.8)
+
+[node name="FenceS6" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 9.8)
+
+[node name="FenceW1" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.8, 0, -8)
+
+[node name="FenceW2" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.8, 0, -4)
+
+[node name="FenceW3" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.8, 0, 0)
+
+[node name="FenceW4" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.8, 0, 4)
+
+[node name="FenceW5" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.8, 0, 8)
+
+[node name="FenceE1" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.8, 0, -8)
+
+[node name="FenceE2" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.8, 0, -4)
+
+[node name="FenceE3" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.8, 0, 0)
+
+[node name="FenceE4" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.8, 0, 4)
+
+[node name="FenceE5" parent="FenceWalls" instance=ExtResource("24_fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.8, 0, 8)
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 
 [node name="OrderManager" type="Node" parent="."]
 script = ExtResource("8_ordermgr")
@@ -177,47 +215,47 @@ script = ExtResource("8_ordermgr")
 [node name="Stations" type="Node3D" parent="."]
 
 [node name="MejaKerja1" parent="Stations" instance=ExtResource("2_meja")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -5.5)
 
 [node name="MejaKerja2" parent="Stations" instance=ExtResource("2_meja")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -5.5)
 
 [node name="MejaKerja3" parent="Stations" instance=ExtResource("2_meja")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -5.5)
 
 [node name="KandangSapi1" parent="Stations" instance=ExtResource("3_kandang")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -3.2)
 
 [node name="KandangSapi2" parent="Stations" instance=ExtResource("3_kandang")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 2.2)
 
 [node name="MesinPasteurisasi1" parent="Stations" instance=ExtResource("5_pasteur")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -5.5)
 
 [node name="MesinPasteurisasi2" parent="Stations" instance=ExtResource("5_pasteur")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0, -5.5)
 IsPurchased = false
 PurchaseCost = 300
 
 [node name="MesinFermentasi1" parent="Stations" instance=ExtResource("6_ferment")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 0, -5.5)
 
 [node name="MesinFermentasi2" parent="Stations" instance=ExtResource("6_ferment")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, 4.5)
 IsPurchased = false
 PurchaseCost = 300
 
 [node name="StasiunPengemasan1" parent="Stations" instance=ExtResource("10_kemas")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0, 4.5)
 
 [node name="KiosPenjualan1" parent="Stations" instance=ExtResource("7_kios")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, -0.5)
 
 [node name="TempatLimbah1" parent="Stations" instance=ExtResource("4_limbah")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, 4.5)
 
 [node name="Kulkas1" parent="Stations" instance=ExtResource("13_kulkas")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 4.5)
 IsPurchased = false
 PurchaseCost = 200
 
